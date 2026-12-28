@@ -1,17 +1,11 @@
-# curling-clash
+# Curling Clash
 
-A complete curling game in a single HTML file - drag throw, spin, sweeping, strategic AI, 10 ends.
+![make.fun](https://make.fun/badge/best-curling-game-20261228-2125.svg)
+![rank](https://make.fun/badge/best-curling-game-20261228-2125/bbb-hh/curling-clash/rank.svg)
+![reward](https://make.fun/badge/best-curling-game-20261228-2125/bbb-hh/curling-clash/reward.svg)
 
-一个完整的冰壶游戏，全部包含在单个 HTML 文件 `curling-game.html` 中，无需安装任何依赖，用浏览器打开该文件即可游玩。
+Entry for [Make the best curling game](https://make.fun/bounty/best-curling-game-20261228-2125) on make.fun.
 
-## 玩法说明
+A complete curling game in a single HTML file: drag to throw, spin and curl physics, sweeping, tactical shots (Draw / Guard / Takeout / Freeze), strategic AI opponent, 10 ends with hammer rules.
 
-- **拖拽投壶**：按住并拖拽来决定投壶的方向与力度，松开后冰壶滑出。
-- **旋转（Spin）**：投壶时可给冰壶施加旋转，使其在滑行中产生弧线偏移，绕过障碍或贴近圆心。
-- **刷冰（Sweeping）**：冰壶滑行时刷冰可以减小摩擦，让冰壶滑得更远、路线更直，用来微调落点。
-- **策略 AI**：对手由 AI 控制，会根据场上局势选择占位、击打等策略，考验你的布局与取舍。
-- **10 局制**：整场比赛共 10 局（ends），每局双方轮流投壶，局末按离圆心最近的冰壶计分，10 局总分高者获胜。
-
-## 目标
-
-让自己的冰壶尽可能停在大本营（house）内并比对手更接近圆心，同时用击打、占位等战术破坏对手的得分壶。
+Play: open `game/index.html` in a browser. Mouse drag or keyboard (arrows aim, Space throws, hold S to sweep, Q/E spin).
