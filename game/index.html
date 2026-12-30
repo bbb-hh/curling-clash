@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="description" content="A curling game.">
- <title>Curling Clash — Ice Arena</title>
+<title>Curling Clash — Ice Arena</title>
+<meta name="description" content="Curling Clash is a fast, fun browser curling game: aim, set power and spin, sweep the ice, and outscore your opponent over 10 ends.">
+<meta name="theme-color" content="#0b1c33">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{height:100%;overflow:hidden}
@@ -15,6 +16,7 @@
   .btns{display:flex;gap:8px}
   button{background:linear-gradient(180deg,#2b5d8f,#1c4066);color:#eaf4ff;border:1px solid rgba(160,210,255,.45);border-radius:10px;padding:7px 13px;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25)}
   button:active{transform:translateY(1px)}
+  button:focus-visible{outline:3px solid #ffd23e;outline-offset:2px}
   #scoreboard{width:calc(100% - 20px);max-width:540px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(180deg,rgba(20,48,80,.92),rgba(10,28,50,.92));border:1px solid rgba(150,205,255,.35);border-radius:14px;padding:8px 14px;margin:2px 10px 8px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
   .team{display:flex;align-items:center;gap:9px}
   .dot{width:20px;height:20px;border-radius:50%;border:3px solid #cfd8e3;box-shadow:inset 0 -3px 6px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.5)}
@@ -86,12 +88,12 @@
   </div>
 </div>
 <div id="wrap">
-  <canvas id="game"></canvas>
+  <canvas id="game" role="img" aria-label="Curling rink: drag back to aim your stone toward the house, then release to throw"></canvas>
   <div id="banner"><h2 id="bannerTitle"></h2><p id="bannerText"></p></div>
   <div id="moment"></div>
   <div id="titleScreen"><h2>🥌 CURLING<br><span class="ice">CLASH</span></h2>
   <p>10 ends • 4 stones each • closest to the button scores<br>Call your shot: Draw, Guard, Takeout or Freeze.<br>Sweep hard. Steal the hammer. Win the ice.</p>
-  <button id="playBtn" aria-label="Play" >▶ PLAY</button></div>
+  <button id="playBtn" aria-label="Start the curling game">▶ PLAY</button></div>
 </div>
 <div id="controls">
   <div id="hint">Drag back to aim, or use ← → ↑ ↓ + Space. Release to throw!</div>
