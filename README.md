@@ -6,6 +6,6 @@
 
 Entry for [Make the best curling game](https://make.fun/bounty/best-curling-game-20261228-2125) on make.fun.
 
-A complete curling game in a single HTML file: drag to throw, spin and curl physics, sweeping, tactical shots (Draw / Guard / Takeout / Freeze), strategic AI opponent, 10 ends with hammer rules.
+A complete curling game in a single HTML file, staged as an aurora-lit neon ice arena with falling snow, glowing house rings and broadcast-style scoreboards: drag to throw, spin and curl physics, sweeping, tactical shots (Draw / Guard / Takeout / Freeze), strategic AI opponent, 10 ends with hammer rules, slow-motion PERFECT TAKEOUT replays.
 
 Play: open `game/index.html` in a browser. Mouse drag or keyboard (arrows aim, Space throws, hold S to sweep, Q/E spin).
