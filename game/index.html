@@ -3,71 +3,109 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Curling Clash — Ice Arena</title>
-<meta name="description" content="Curling Clash is a fast, fun browser curling game: aim, set power and spin, sweep the ice, and outscore your opponent over 10 ends.">
-<meta name="theme-color" content="#0b1c33">
+<title>MECHA CURLING — Reactor Arena</title>
+<meta name="description" content="Mecha Curling is a neon reactor-arena curling game: pilot an armored thrower, charge energy stones, sweep with plasma and outscore the rival AI over 10 ends.">
+<meta name="theme-color" content="#050816">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{height:100%;overflow:hidden}
-  body{font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:radial-gradient(1000px 520px at 8% -12%,rgba(45,255,196,.30),transparent 58%),radial-gradient(900px 560px at 94% -8%,rgba(140,92,255,.36),transparent 60%),radial-gradient(700px 420px at 50% 112%,rgba(255,92,66,.16),transparent 62%),linear-gradient(180deg,#16294d 0%,#0a1930 48%,#030914 100%);color:#eef7ff;display:flex;flex-direction:column;align-items:center;user-select:none;-webkit-user-select:none;touch-action:none}
-  body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.7;background:repeating-linear-gradient(112deg,transparent 0 110px,rgba(127,255,212,.05) 110px 138px,transparent 138px 260px),radial-gradient(2px 2px at 12% 22%,rgba(255,255,255,.8),transparent),radial-gradient(1.5px 1.5px at 82% 16%,rgba(255,255,255,.7),transparent),radial-gradient(1.5px 1.5px at 66% 34%,rgba(255,255,255,.55),transparent)}
-  body::after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 42%,transparent 58%,rgba(0,0,10,.5) 100%)}
-  header{width:100%;max-width:560px;padding:11px 14px 6px;display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;z-index:2}
-  h1{font-size:25px;letter-spacing:2.5px;font-weight:950;font-style:italic;background:linear-gradient(180deg,#fff 18%,#bfe9ff 52%,#5fb7ef 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(6,32,64,.9)) drop-shadow(0 5px 16px rgba(80,180,255,.5))}
-  h1 .ice{background:linear-gradient(180deg,#d8fff2,#3fe8bd 58%,#0ea47e);-webkit-background-clip:text;background-clip:text;color:transparent}
-  #arenaBar{width:calc(100% - 20px);max-width:540px;margin:0 10px 7px;border-radius:12px;padding:6px 12px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(90deg,rgba(122,16,48,.92),rgba(176,30,60,.88) 28%,rgba(18,61,110,.92) 55%,rgba(10,110,90,.92));border:1px solid rgba(255,255,255,.38);box-shadow:0 8px 22px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -8px 16px rgba(0,0,0,.28);font-size:11px;font-weight:900;letter-spacing:2px;position:relative;z-index:2}
+  body{font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(180deg,#0b1038 0%,#101a52 22%,#071233 48%,#160a38 78%,#05020f 100%);color:#eefcff;display:flex;flex-direction:column;align-items:center;user-select:none;-webkit-user-select:none;touch-action:none;position:relative}
+  /* Full-screen mecha arena backdrop: crowd tiers, floodlights, skyline, LED boards, floor glow */
+  #arenaBg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:
+    radial-gradient(90% 34% at 50% -6%,rgba(0,229,255,.5),transparent 62%),
+    radial-gradient(70% 40% at 0% 30%,rgba(255,45,120,.42),transparent 60%),
+    radial-gradient(70% 40% at 100% 30%,rgba(0,140,255,.45),transparent 60%),
+    radial-gradient(110% 46% at 50% 108%,rgba(124,58,237,.55),transparent 64%),
+    linear-gradient(180deg,#131a5e 0%,#0a1448 30%,#071233 58%,#1b0b44 100%)}
+  #arenaBg::before{content:"";position:absolute;left:0;right:0;top:0;height:26%;background:
+    radial-gradient(circle,rgba(255,255,255,.95) 1.6px,transparent 2.4px) 0 0/17px 13px,
+    radial-gradient(circle,rgba(0,229,255,.9) 1.6px,transparent 2.4px) 8px 6px/19px 15px,
+    radial-gradient(circle,rgba(255,45,120,.9) 1.6px,transparent 2.4px) 4px 3px/23px 17px,
+    radial-gradient(circle,rgba(255,214,64,.9) 1.4px,transparent 2.2px) 11px 9px/21px 14px,
+    linear-gradient(180deg,rgba(6,8,36,.25),rgba(6,8,36,.88));
+    -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent);opacity:.95}
+  #arenaBg::after{content:"";position:absolute;inset:0;background:
+    conic-gradient(from 168deg at 6% -4%,transparent 0deg,rgba(160,240,255,.34) 10deg,transparent 24deg),
+    conic-gradient(from 192deg at 94% -4%,transparent 0deg,rgba(255,170,220,.32) 10deg,transparent 24deg),
+    conic-gradient(from 176deg at 50% -8%,transparent 0deg,rgba(255,255,255,.22) 8deg,transparent 20deg),
+    repeating-linear-gradient(90deg,transparent 0 52px,rgba(0,229,255,.07) 52px 53px),
+    radial-gradient(120% 90% at 50% 42%,transparent 52%,rgba(0,0,12,.55) 100%)}
+  #arenaSides{position:fixed;inset:0;z-index:0;pointer-events:none;background:
+    linear-gradient(90deg,rgba(3,4,24,.92) 0 4.5%,transparent 9%,transparent 91%,rgba(3,4,24,.92) 95.5%),
+    repeating-linear-gradient(0deg,transparent 0 34px,rgba(0,229,255,.16) 34px 36px) left top/4.5% 100% no-repeat,
+    repeating-linear-gradient(0deg,transparent 0 34px,rgba(255,45,120,.16) 34px 36px) right top/4.5% 100% no-repeat,
+    linear-gradient(0deg,rgba(0,229,255,.28),transparent 18%)}
+  #arenaFloor{position:fixed;left:0;right:0;bottom:0;height:24%;z-index:0;pointer-events:none;background:
+    radial-gradient(60% 90% at 50% 0%,rgba(0,229,255,.30),transparent 66%),
+    radial-gradient(44% 80% at 18% 10%,rgba(255,45,120,.30),transparent 66%),
+    radial-gradient(44% 80% at 82% 10%,rgba(255,179,0,.24),transparent 66%),
+    repeating-linear-gradient(90deg,transparent 0 44px,rgba(140,220,255,.10) 44px 45px),
+    linear-gradient(180deg,transparent,rgba(2,2,16,.88));
+    transform:perspective(420px) rotateX(38deg);transform-origin:bottom}
+  header{width:100%;max-width:620px;padding:6px 10px 2px;display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;z-index:2}
+  h1{font-size:20px;letter-spacing:2.6px;white-space:nowrap;font-weight:950;font-style:italic;background:linear-gradient(90deg,#fff 0%,#8ff7ff 38%,#00cfff 62%,#ff2d78 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px rgba(0,229,255,.55)) drop-shadow(2px 2px 0 rgba(255,45,120,.55))}
+  h1 .ice{background:linear-gradient(90deg,#fff3a6,#ffb300 55%,#ff2d78);-webkit-background-clip:text;background-clip:text;color:transparent}
+  #arenaBar{display:none;width:calc(100% - 20px);max-width:540px;margin:0 10px 7px;border-radius:12px;padding:6px 12px;justify-content:space-between;align-items:center;background:linear-gradient(90deg,rgba(122,16,48,.92),rgba(176,30,60,.88) 28%,rgba(18,61,110,.92) 55%,rgba(10,110,90,.92));border:1px solid rgba(255,255,255,.38);box-shadow:0 8px 22px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -8px 16px rgba(0,0,0,.28);font-size:11px;font-weight:900;letter-spacing:2px;position:relative;z-index:2}
   #arenaBar .crowd{letter-spacing:3px;font-size:12px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
   #arenaBar .live{color:#ffd23e;text-shadow:0 0 10px rgba(255,210,62,.8)}
   .btns{display:flex;gap:8px}
-  button{background:linear-gradient(180deg,rgba(84,150,205,.92),rgba(28,72,118,.95) 52%,rgba(16,48,86,.97));color:#eef7ff;border:1px solid rgba(170,220,255,.5);border-radius:11px;padding:7px 13px;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -7px 12px rgba(0,0,0,.25);transition:transform .12s,filter .12s,box-shadow .12s}
+  button{background:linear-gradient(135deg,rgba(20,28,72,.96),rgba(5,10,34,.98) 58%,rgba(42,8,54,.96));color:#dffcff;border:1px solid rgba(0,229,255,.52);border-radius:4px;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);padding:6px 12px;font-size:12.5px;font-weight:850;letter-spacing:.8px;cursor:pointer;box-shadow:0 0 18px rgba(0,229,255,.18),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -8px 18px rgba(255,45,120,.10);transition:transform .12s,filter .12s,box-shadow .12s}
   button:hover{filter:brightness(1.14)}
   button:active{transform:translateY(1px) scale(.98)}
   button:focus-visible{outline:3px solid #ffd23e;outline-offset:2px}
-  #scoreboard{width:calc(100% - 20px);max-width:540px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(118deg,rgba(18,84,98,.82),rgba(13,36,78,.86) 52%,rgba(58,30,102,.84));border:1px solid rgba(150,255,226,.52);border-radius:18px;padding:9px 15px;margin:2px 10px 9px;box-shadow:0 14px 34px rgba(0,0,0,.55),0 0 26px rgba(64,255,196,.18),inset 0 1px 0 rgba(255,255,255,.42),inset 0 -12px 22px rgba(0,0,0,.32);backdrop-filter:blur(14px) saturate(1.35);-webkit-backdrop-filter:blur(14px) saturate(1.35);position:relative;z-index:2}
-  .team{display:flex;align-items:center;gap:10px}
-  .dot{width:23px;height:23px;border-radius:50%;border:3px solid #e6eef6;box-shadow:inset 0 -4px 7px rgba(0,0,0,.5),inset 2px 3px 5px rgba(255,255,255,.55),0 3px 8px rgba(0,0,0,.55)}
-  .dot.red{background:radial-gradient(circle at 32% 26%,#ffc0b2,#f0442c 48%,#8f1408 100%)}
-  .dot.yellow{background:radial-gradient(circle at 32% 26%,#fff6bc,#f5bd18 50%,#8a5f02 100%)}
-  .team .name{font-size:12px;font-weight:900;letter-spacing:1.6px;opacity:.95}
-  .team .pts{font-size:31px;font-weight:950;line-height:1;text-shadow:0 2px 0 rgba(4,24,52,.85),0 0 18px rgba(140,220,255,.45);font-variant-numeric:tabular-nums}
+  #scoreboard{width:calc(100% - 16px);max-width:600px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:4px;background:linear-gradient(90deg,rgba(80,4,42,.88),rgba(5,16,48,.90) 38%,rgba(4,28,58,.90) 64%,rgba(74,38,0,.88));border:1px solid rgba(0,229,255,.58);border-top:2px solid #ff2d78;border-bottom:2px solid #00e5ff;border-radius:4px;clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,12px 100%,0 50%);padding:6px 18px;margin:2px 8px 6px;box-shadow:0 0 28px rgba(0,229,255,.25),0 16px 36px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.18);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);position:relative;z-index:2;overflow:hidden}
+  #teamAI{justify-self:end}
+  .team{display:flex;align-items:center;gap:6px;white-space:nowrap;min-width:0;overflow:hidden}
+  .team>div{display:flex;align-items:baseline;gap:5px;min-width:0}
+  #mid{white-space:nowrap}
+  .dot{width:17px;height:17px;border-radius:50%;border:3px solid #e6eef6;box-shadow:inset 0 -4px 7px rgba(0,0,0,.5),inset 2px 3px 5px rgba(255,255,255,.55),0 3px 8px rgba(0,0,0,.55)}
+  .dot.red{background:radial-gradient(circle at 50% 50%,#fff 0 12%,#ff2d78 24%,#ff1744 52%,#4a0018 100%);box-shadow:0 0 16px rgba(255,45,120,.9),inset 0 -4px 7px rgba(0,0,0,.5)}
+  .dot.yellow{background:radial-gradient(circle at 50% 50%,#fff 0 12%,#ffe600 24%,#ff9100 54%,#4a2400 100%);box-shadow:0 0 16px rgba(255,179,0,.9),inset 0 -4px 7px rgba(0,0,0,.5)}
+  .team .name{font-size:10px;font-weight:800;letter-spacing:1.2px;opacity:.85;overflow:hidden;text-overflow:ellipsis}
+  .team .pts{font-size:24px;font-weight:900;line-height:1;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6);font-variant-numeric:tabular-nums}
   .team.active .name{color:#8fdcff}
   .team.active .dot{box-shadow:0 0 0 3px rgba(127,212,255,.55),0 2px 6px rgba(0,0,0,.5)}
-  #mid{text-align:center}
-  #endLabel{font-size:13px;font-weight:800;letter-spacing:1px;color:#bfe6ff}
-  #stonesLeft{font-size:11px;opacity:.85;margin-top:2px;letter-spacing:2px}
-  #wrap{position:relative;flex:1;width:100%;max-width:540px;display:flex;justify-content:center;min-height:0;z-index:1}
-  canvas{display:block;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.65),0 0 0 1px rgba(180,228,255,.55),0 0 42px rgba(64,200,255,.22);background:#dceefb}
-  #banner{position:absolute;left:50%;bottom:7px;transform:translateX(-50%) translateY(14px) scale(.94);text-align:center;pointer-events:none;background:linear-gradient(135deg,rgba(8,58,78,.9),rgba(18,24,80,.92));border:1px solid rgba(150,255,226,.7);border-radius:15px;padding:8px 20px;opacity:0;transition:opacity .28s cubic-bezier(.2,1.4,.4,1),transform .28s cubic-bezier(.2,1.4,.4,1);width:max-content;max-width:94%;box-shadow:0 14px 36px rgba(0,0,0,.5),0 0 26px rgba(64,255,196,.24),inset 0 1px 0 rgba(255,255,255,.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);z-index:7}
+  #mid{text-align:center;padding:0 6px}
+  #endLabel{font-size:11px;font-weight:800;letter-spacing:2.5px;color:#e8b84b}
+  #stonesLeft{font-size:10px;opacity:.75;letter-spacing:2px;margin-top:2px}
+  #wrap{position:relative;flex:1;width:100%;max-width:100%;display:flex;justify-content:center;align-items:center;min-height:0;z-index:1}
+  #wrap::before{content:"";position:absolute;inset:-4% 0;background:radial-gradient(72% 62% at 50% 46%,rgba(0,229,255,.34),rgba(255,45,120,.14) 52%,transparent 74%);filter:blur(6px);pointer-events:none}
+  canvas{display:block;border:none;border-radius:0;box-shadow:none;background:transparent;position:relative;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 3.5%,#000 96.5%,transparent 100%),linear-gradient(180deg,transparent 0,#000 2.5%,#000 97.5%,transparent 100%);
+    -webkit-mask-composite:source-in;mask-composite:intersect;
+    mask-image:linear-gradient(90deg,transparent 0,#000 3.5%,#000 96.5%,transparent 100%),linear-gradient(180deg,transparent 0,#000 2.5%,#000 97.5%,transparent 100%)}
+  #banner{position:absolute;left:50%;bottom:7px;transform:translateX(-50%) translateY(14px) scale(.94);text-align:center;pointer-events:none;background:linear-gradient(90deg,rgba(74,0,38,.94),rgba(5,18,58,.95) 52%,rgba(0,54,72,.94));border:1px solid rgba(0,229,255,.85);border-radius:4px;clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,18px 100%,0 50%);padding:8px 34px;opacity:0;transition:opacity .28s cubic-bezier(.2,1.4,.4,1),transform .28s cubic-bezier(.2,1.4,.4,1);width:max-content;max-width:96%;box-shadow:0 14px 36px rgba(0,0,0,.6),0 0 34px rgba(0,229,255,.4),inset 0 1px 0 rgba(255,255,255,.4);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);z-index:7}
   #banner.show{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
   #banner h2{font-size:23px;font-weight:950;letter-spacing:.5px;margin-bottom:2px;text-shadow:0 2px 0 rgba(4,24,52,.8),0 0 18px rgba(255,210,62,.42)}
   #banner p{font-size:13px;font-weight:750;opacity:.97;white-space:nowrap}
-  #controls{width:calc(100% - 20px);max-width:540px;padding:8px 4px 12px}
-  #hint{text-align:center;font-size:13.5px;font-weight:600;color:#cfeaff;min-height:20px;text-shadow:0 1px 4px rgba(0,0,0,.6)}
-  #powerRow{display:flex;align-items:center;gap:10px;margin-top:7px}
+  #controls{width:100%;max-width:620px;padding:5px 12px calc(8px + env(safe-area-inset-bottom));position:relative;z-index:2;background:linear-gradient(180deg,transparent,rgba(4,6,30,.55) 34%,rgba(3,2,18,.82));backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+  #hint{text-align:center;font-size:12.5px;font-weight:600;color:#cfeaff;min-height:16px;text-shadow:0 1px 4px rgba(0,0,0,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #powerRow{display:flex;align-items:center;gap:10px;margin-top:4px}
   #powerRow span{font-size:11px;font-weight:800;letter-spacing:1px;opacity:.85}
-  #powerTrack{flex:1;height:14px;border-radius:8px;background:rgba(255,255,255,.14);border:1px solid rgba(180,220,255,.4);overflow:hidden}
-  #powerFill{height:100%;width:0%;border-radius:8px;background:linear-gradient(90deg,#37d67a,#ffd23e 55%,#ff5a3c);transition:width .03s linear}
-  #spinRow{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:9px}
-  #spinRow span{font-size:11px;font-weight:800;letter-spacing:1px;opacity:.85}
-  .spinBtn{padding:6px 14px;border-radius:999px;opacity:.75}
-  .spinBtn.sel{opacity:1;background:linear-gradient(180deg,#3f8fd2,#256aa8);box-shadow:0 0 0 2px rgba(127,212,255,.6)}
-  #sweepBtn{display:none;width:100%;margin-top:10px;padding:14px;font-size:17px;border-radius:14px;background:linear-gradient(180deg,#ffb03a,#f07d12);border-color:#ffd9a0;color:#2a1500}
+  #powerTrack{flex:1;height:13px;border-radius:2px;background:repeating-linear-gradient(90deg,rgba(0,229,255,.14) 0 12px,rgba(0,0,0,.35) 12px 15px);border:1px solid rgba(0,229,255,.65);box-shadow:inset 0 0 14px rgba(0,229,255,.3);overflow:hidden}
+  #powerFill{height:100%;width:0%;background:repeating-linear-gradient(90deg,#00e5ff 0 12px,#7c4dff 12px 24px,#ff2d78 24px 36px,#ffb300 36px 48px);box-shadow:0 0 18px rgba(255,45,120,.9);transition:width .03s linear}
+  #spinRow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:10px}
+  #spinRow span{display:none}
+  .spinBtn{padding:13px 6px;border-radius:10px;opacity:.72;font-size:14px;font-weight:750;letter-spacing:.4px;min-height:50px}
+  .spinBtn.sel{opacity:1;color:#fff;background:linear-gradient(90deg,#003b66,#0077ff 55%,#00cfff);border-color:#8ff7ff;box-shadow:0 0 24px rgba(0,229,255,.55),inset 0 -3px 0 #ff2d78}
+  #sweepBtn{display:none;width:100%;margin-top:10px;padding:17px;font-size:18px;font-weight:950;letter-spacing:2px;border-radius:4px;min-height:58px;background:linear-gradient(90deg,#ff1744,#ff2d78 45%,#ff9100);border-color:#ffd6e7;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.55);box-shadow:0 0 34px rgba(255,45,120,.65)}
   #sweepBtn:active{background:linear-gradient(180deg,#ffc46a,#ff9426)}
 
-  #tacticRow{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:9px;flex-wrap:wrap}
-  #tacticRow span{font-size:11px;font-weight:800;letter-spacing:1px;opacity:.85}
-  .tacBtn{padding:6px 11px;border-radius:999px;opacity:.75;font-size:12px}
-  .tacBtn.sel{opacity:1;background:linear-gradient(180deg,#d94f30,#a82c14);box-shadow:0 0 0 2px rgba(255,170,120,.7)}
-  #powerHint{text-align:center;font-size:11.5px;color:#ffd9a0;min-height:15px;margin-top:3px;font-weight:700}
+  #tacticRow{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-top:8px}
+  #tacticRow span{display:none}
+  .tacBtn{padding:13px 4px;border-radius:10px;opacity:.72;font-size:14px;font-weight:750;letter-spacing:.4px;min-height:50px;white-space:nowrap}
+  .tacBtn.sel{opacity:1;color:#fff;background:linear-gradient(135deg,#ff1744,#b4004d 52%,#4a00a8);border-color:#ff8fbe;box-shadow:0 0 26px rgba(255,45,120,.65),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -3px 0 #00e5ff}
+  #powerHint{text-align:center;font-size:11.5px;color:#ffd9a0;min-height:14px;margin-top:2px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #throwLabel{font-size:11px;color:#8fdcff;font-weight:800;letter-spacing:1px;margin-top:2px}
-  #titleScreen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(540px 340px at 18% 6%,rgba(45,255,196,.42),transparent 64%),radial-gradient(580px 400px at 86% 14%,rgba(176,102,255,.44),transparent 64%),radial-gradient(460px 300px at 50% 88%,rgba(255,92,66,.24),transparent 66%),linear-gradient(180deg,rgba(16,48,92,.9),rgba(4,12,30,.96) 72%);border-radius:20px;z-index:5;text-align:center;padding:22px;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -60px 90px rgba(0,0,0,.45)}
-  #titleScreen::before{content:"";position:absolute;left:50%;bottom:-190px;width:430px;height:430px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,#fff 0 9%,#ef3b2c 10% 24%,#fff 25% 39%,#1f7fe0 40% 56%,rgba(190,228,255,.28) 57% 68%,transparent 69%);opacity:.34;filter:blur(.4px)}
-  #titleScreen::after{content:"✦  ✧  ✦  ✧  ✦";position:absolute;top:30px;left:0;right:0;color:rgba(205,255,242,.85);letter-spacing:24px;font-size:15px;text-shadow:0 0 14px rgba(64,255,196,.9)}
+  #titleScreen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(560px 360px at 50% -10%,rgba(0,229,255,.42),transparent 62%),radial-gradient(520px 340px at 50% 112%,rgba(255,45,120,.42),transparent 64%),linear-gradient(180deg,rgba(8,10,42,.55),rgba(2,3,18,.72) 74%);border-radius:0;z-index:5;text-align:center;padding:22px;overflow:hidden;box-shadow:none;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%)}
+  #titleScreen::before{content:"";position:absolute;left:50%;bottom:-205px;width:470px;height:470px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,#fff 0 4%,#00e5ff 5% 9%,transparent 10% 17%,#ff2d78 18% 29%,transparent 30% 38%,#00cfff 39% 53%,transparent 54% 63%,rgba(124,58,237,.75) 64% 70%,transparent 71%);opacity:.62;filter:drop-shadow(0 0 24px rgba(0,229,255,.8))}
+  #titleScreen::after{content:"◆  REACTOR ONLINE  ◆";position:absolute;top:28px;left:0;right:0;color:#8ff7ff;letter-spacing:5px;font-size:12px;font-weight:900;text-shadow:0 0 16px rgba(0,229,255,.95)}
   #titleScreen>*{position:relative;z-index:1}
-  #titleScreen h2{font-size:54px;line-height:.98;letter-spacing:3px;font-weight:950;font-style:italic;background:linear-gradient(180deg,#fff 12%,#cdefff 50%,#62bcef 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(6,32,64,.95)) drop-shadow(0 8px 26px rgba(80,180,255,.65))}
-  #titleScreen h2 .ice{background:linear-gradient(180deg,#e2fff5,#3fe8bd 55%,#079b78);-webkit-background-clip:text;background-clip:text;color:transparent}
+  #titleScreen h2{font-size:58px;line-height:.98;letter-spacing:4px;font-weight:950;font-style:italic;background:linear-gradient(90deg,#fff,#8ff7ff 42%,#00cfff 68%,#7c4dff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(3px 3px 0 rgba(255,45,120,.75)) drop-shadow(0 0 22px rgba(0,229,255,.55))}
+  #titleScreen h2 .ice{background:linear-gradient(90deg,#fff,#ffb300 45%,#ff2d78 82%);-webkit-background-clip:text;background-clip:text;color:transparent}
   #titleScreen p{margin:14px 0 20px;font-size:15.5px;font-weight:650;opacity:.96;line-height:1.6;text-shadow:0 2px 10px rgba(0,0,0,.75)}
-  #playBtn{font-size:22px;font-weight:950;letter-spacing:2px;padding:15px 52px;border-radius:999px;background:linear-gradient(180deg,#ffd98a,#ffab2e 48%,#ef7410);color:#2a1500;border-color:#ffe4ae;box-shadow:0 12px 30px rgba(240,125,18,.45),0 0 30px rgba(255,176,58,.4),inset 0 2px 0 rgba(255,255,255,.75),inset 0 -8px 14px rgba(150,70,0,.35);animation:playPulse 1.6s ease-in-out infinite}
+  #playBtn{font-size:20px;font-weight:950;letter-spacing:4px;padding:16px 52px;border-radius:4px;background:linear-gradient(90deg,#ff1744,#ff2d78 48%,#ff9100);color:#fff;border:1px solid #ffd6e7;box-shadow:0 16px 36px rgba(0,0,0,.55),0 0 42px rgba(255,45,120,.65),inset 0 1px 0 rgba(255,255,255,.7);animation:playPulse 1.8s ease-in-out infinite}
   @keyframes playPulse{50%{transform:scale(1.045);box-shadow:0 14px 36px rgba(240,125,18,.6),0 0 44px rgba(255,176,58,.65),inset 0 2px 0 rgba(255,255,255,.75)}}
   #moment{position:absolute;left:50%;top:64%;transform:translate(-50%,-50%) scale(.5) rotate(-3deg);font-size:34px;font-weight:950;font-style:italic;letter-spacing:1px;color:#ffd23e;text-shadow:0 3px 0 #a82c14,0 6px 0 rgba(90,20,0,.55),0 12px 34px rgba(0,0,0,.8),0 0 36px rgba(255,170,40,.68);opacity:0;pointer-events:none;z-index:8;text-align:center;transition:opacity .16s,transform .22s cubic-bezier(.16,1.6,.4,1);white-space:nowrap}
   #moment.show{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-2deg)}
@@ -77,25 +115,26 @@
 </style>
 </head>
 <body>
+<div id="arenaBg"></div><div id="arenaSides"></div><div id="arenaFloor"></div>
 <header>
-  <h1>CURLING <span class="ice">CLASH</span></h1>
+  <h1>MECHA <span class="ice">CURLING</span></h1>
   <div class="btns">
     <button id="muteBtn">♪ Sound</button>
     <button id="restartBtn">↻ Restart</button>
   </div>
 </header>
-<div id="arenaBar"><span class="crowd">✦ ✦ ✦</span><span>AURORA ICE ARENA</span><span class="live">● LIVE</span><span class="crowd">✦ ✦ ✦</span></div>
+<div id="arenaBar"><span class="crowd">◆ ◆ ◆</span><span>REACTOR ARENA</span><span class="live">● LIVE</span><span class="crowd">◆ ◆ ◆</span></div>
 <div id="scoreboard">
   <div class="team active" id="teamYou">
     <div class="dot red"></div>
-    <div><div class="name">YOU</div><div class="pts" id="scoreYou">0</div></div>
+    <div><div class="name">RX-01</div><div class="pts" id="scoreYou">0</div></div>
   </div>
   <div id="mid">
     <div id="endLabel">END 1 / 10</div>
     <div id="stonesLeft">●●●● vs ●●●●</div><div id="throwLabel"></div>
   </div>
   <div class="team" id="teamAI">
-    <div style="text-align:right"><div class="name">AI RIVAL</div><div class="pts" id="scoreAI">0</div></div>
+    <div style="text-align:right"><div class="name">AI TITAN</div><div class="pts" id="scoreAI">0</div></div>
     <div class="dot yellow"></div>
   </div>
 </div>
@@ -104,28 +143,28 @@
   <div id="banner"><h2 id="bannerTitle"></h2><p id="bannerText"></p></div>
   <div id="flash"></div>
   <div id="moment"></div>
-  <div id="titleScreen"><div style="font-size:12px;font-weight:950;letter-spacing:5px;color:#9ff5dc;text-shadow:0 0 16px rgba(64,255,196,.8)">AURORA ICE ARENA</div><h2>CURLING<br><span class="ice">CLASH</span></h2>
-  <p>10 ends &nbsp;•&nbsp; 4 stones each &nbsp;•&nbsp; closest to the button scores<br>Sweep hard. Steal the hammer. Win the ice.</p>
-  <div style="display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin:-6px 0 20px;font-size:12px;font-weight:950;letter-spacing:1.2px"><span style="background:linear-gradient(180deg,#ffe98a,#ffb92e);color:#2a1500;border-radius:999px;padding:7px 13px;box-shadow:0 6px 16px rgba(0,0,0,.4),inset 0 1px 0 #fff">TAKEOUT</span><span style="background:linear-gradient(180deg,#a8ffe4,#2fe0b2);color:#04241c;border-radius:999px;padding:7px 13px;box-shadow:0 6px 16px rgba(0,0,0,.4),inset 0 1px 0 #fff">SWEEP</span><span style="background:linear-gradient(180deg,#cdefff,#62bcef);color:#06233f;border-radius:999px;padding:7px 13px;box-shadow:0 6px 16px rgba(0,0,0,.4),inset 0 1px 0 #fff">STRATEGY AI</span><span style="background:linear-gradient(180deg,#ffd2c8,#ff7a5c);color:#3d0d04;border-radius:999px;padding:7px 13px;box-shadow:0 6px 16px rgba(0,0,0,.4),inset 0 1px 0 #fff">10 ENDS</span></div>
-  <button id="playBtn" aria-label="Start the curling game">▶ PLAY</button></div>
+  <div id="titleScreen"><div style="font-size:12px;font-weight:950;letter-spacing:5px;color:#ff8fbe;text-shadow:0 0 16px rgba(255,45,120,.9)">REACTOR ARENA // RX-01</div><h2>MECHA<br><span class="ice">CURLING</span></h2>
+  <p>10 ends &nbsp;•&nbsp; 4 reactor stones &nbsp;•&nbsp; closest core scores<br>Charge the throw. Plasma-sweep. Break the Titan.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:-6px 0 22px;font-size:11px;font-weight:900;letter-spacing:2.5px;color:#dffcff"><span style="border:1px solid #ff2d78;color:#ff8fbe;background:rgba(255,45,120,.14);padding:7px 12px">MECHA THROW</span><span style="border:1px solid #00e5ff;color:#8ff7ff;background:rgba(0,229,255,.12);padding:7px 12px">PLASMA SWEEP</span><span style="border:1px solid #ffb300;color:#ffd54f;background:rgba(255,179,0,.12);padding:7px 12px">AI TITAN</span><span style="border:1px solid #7c4dff;color:#b39dff;background:rgba(124,77,255,.14);padding:7px 12px">10 ENDS</span></div>
+  <button id="playBtn" aria-label="Start the mecha curling game">▶ ENGAGE</button></div>
 </div>
 <div id="controls">
   <div id="hint">Drag back to aim, or use ← → ↑ ↓ + Space. Release to throw!</div>
   <div id="powerRow"><span>POWER</span><div id="powerTrack"><div id="powerFill"></div></div></div>
   <div id="powerHint"></div>
   <div id="tacticRow"><span>SHOT</span>
-    <button class="tacBtn sel" data-tac="draw">🎯 Draw</button>
-    <button class="tacBtn" data-tac="guard">🛡 Guard</button>
-    <button class="tacBtn" data-tac="takeout">💥 Takeout</button>
-    <button class="tacBtn" data-tac="freeze">🧊 Freeze</button>
+    <button class="tacBtn sel" data-tac="draw">DRAW</button>
+    <button class="tacBtn" data-tac="guard">GUARD</button>
+    <button class="tacBtn" data-tac="takeout">TAKEOUT</button>
+    <button class="tacBtn" data-tac="freeze">FREEZE</button>
   </div>
   <div id="spinRow">
     <span>SPIN</span>
-    <button class="spinBtn" data-spin="-1">⟲ Left curl</button>
+    <button class="spinBtn" data-spin="-1">← Left curl</button>
     <button class="spinBtn sel" data-spin="0">Straight</button>
-    <button class="spinBtn" data-spin="1">Right curl ⟳</button>
+    <button class="spinBtn" data-spin="1">Right curl →</button>
   </div>
-  <button id="sweepBtn">🧹 HOLD TO SWEEP! (less friction, straighter)</button>
+  <button id="sweepBtn">⚡ HOLD — PLASMA SWEEP</button>
 </div>
 <script>
 "use strict";
@@ -150,8 +189,8 @@ let rinkCache = null;
 let viewScale = 1;
 function fitCanvas(){
   const wrap = document.getElementById("wrap");
-  const availW = Math.min(wrap.clientWidth - 8, 540);
-  const availH = wrap.clientHeight - 4;
+  const availW = Math.min(wrap.clientWidth, 640);
+  const availH = wrap.clientHeight + 14;
   const s = Math.min(availW / W, availH / H);
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   canvas.style.width = (W * s) + "px";
@@ -290,9 +329,9 @@ function updateHUD(){
   $("teamYou").classList.toggle("active", turn === "you" && phase !== "gameOver");
   $("teamAI").classList.toggle("active", turn === "ai" && phase !== "gameOver");
   $("sweepBtn").style.display = (phase === "sliding" && turn === "you") ? "block" : "none";
-  $("spinRow").style.display = (phase === "aim" && turn === "you") ? "flex" : "none";
+  $("spinRow").style.display = (phase === "aim" && turn === "you") ? "grid" : "none";
   $("powerRow").style.visibility = (phase === "aim" && turn === "you") ? "visible" : "hidden";
-  $("tacticRow").style.display = (phase === "aim" && turn === "you") ? "flex" : "none";
+  $("tacticRow").style.display = (phase === "aim" && turn === "you") ? "grid" : "none";
   const who = turn === "you" ? "YOU" : "AI";
   $("throwLabel").textContent = phase === "gameOver" ? "" :
     who + " • STONE " + Math.min(STONES_PER_END, thrown[turn] + 1) + "/" + STONES_PER_END +
@@ -660,28 +699,69 @@ function gameOver(){
 
 /* ---- Drawing ---- */
 function drawRink(){
-  // Deep polished sheet: bright at the house, cooler toward the hack
+  // Reactor deck: black-blue armored ice, saturated neon, no polite white sheet
   const g = ctx.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, "#ffffff"); g.addColorStop(0.3, "#e8f6ff");
-  g.addColorStop(0.62, "#cfeafd"); g.addColorStop(1, "#a9d2f2");
+  g.addColorStop(0, "#182b66"); g.addColorStop(0.24, "#0d2f66");
+  g.addColorStop(0.58, "#08234f"); g.addColorStop(1, "#130a38");
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // Hot centre runway flanked by magenta / cyan reactor glow
+  const lane = ctx.createLinearGradient(SIDE, 0, W - SIDE, 0);
+  lane.addColorStop(0, "rgba(255,45,120,.34)"); lane.addColorStop(.16, "rgba(0,229,255,.10)");
+  lane.addColorStop(.5, "rgba(190,248,255,.34)"); lane.addColorStop(.84, "rgba(124,77,255,.14)");
+  lane.addColorStop(1, "rgba(255,179,0,.30)");
+  ctx.fillStyle = lane; ctx.fillRect(SIDE - 6, 0, W - SIDE*2 + 12, H);
+  // Armored deck plates + circuit traces under translucent ice
+  ctx.save(); ctx.beginPath(); ctx.rect(SIDE - 4, 0, W - SIDE*2 + 8, H); ctx.clip();
+  ctx.strokeStyle = "rgba(0,229,255,.16)"; ctx.lineWidth = 1;
+  for (let y = 28; y < H; y += 54){ ctx.beginPath(); ctx.moveTo(SIDE, y); ctx.lineTo(W - SIDE, y + ((y / 54) % 2 ? 8 : -8)); ctx.stroke(); }
+  for (let x = SIDE + 34; x < W - SIDE; x += 58){ ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + 18, H); ctx.stroke(); }
+  for (let i = 0; i < 34; i++){
+    const cx = SIDE + 18 + ((i * 83) % (W - SIDE*2 - 36)), cy = 24 + ((i * 127) % (H - 48));
+    ctx.strokeStyle = i % 3 ? "rgba(0,229,255,.34)" : "rgba(255,45,120,.38)"; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + 24, cy); ctx.lineTo(cx + 24, cy + 18); ctx.lineTo(cx + 48, cy + 18); ctx.stroke();
+    ctx.fillStyle = i % 3 ? "#00e5ff" : "#ff2d78";
+    ctx.beginPath(); ctx.arc(cx, cy, 2.4, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx + 48, cy + 18, 2.4, 0, Math.PI*2); ctx.fill();
+  }
+  // Hazard chevrons bite into both runway edges
+  for (let y = 18; y < H; y += 46){
+    ctx.fillStyle = (y / 46) % 2 ? "rgba(255,45,120,.55)" : "rgba(0,229,255,.5)";
+    ctx.beginPath(); ctx.moveTo(SIDE - 2, y); ctx.lineTo(SIDE + 15, y + 12); ctx.lineTo(SIDE - 2, y + 24); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(W - SIDE + 2, y); ctx.lineTo(W - SIDE - 15, y + 12); ctx.lineTo(W - SIDE + 2, y + 24); ctx.closePath(); ctx.fill();
+  }
+  ctx.restore();
+  // Floodlight cones raking down from above the house and the hack
+  for (const [fx, spread, tint] of [[105,150,"255,45,120"],[375,150,"0,229,255"],[240,215,"124,77,255"]]){
+    const cone = ctx.createLinearGradient(0, 0, 0, 430);
+    cone.addColorStop(0, "rgba(" + tint + ",.34)"); cone.addColorStop(1, "rgba(" + tint + ",0)");
+    ctx.fillStyle = cone;
+    ctx.beginPath(); ctx.moveTo(fx - 18, 0); ctx.lineTo(fx + 18, 0);
+    ctx.lineTo(fx + spread, 430); ctx.lineTo(fx - spread, 430); ctx.closePath(); ctx.fill();
+  }
   // Floodlight pools reflected in the ice
-  for (const [lx, ly, lr, lc] of [[96,150,210,"rgba(255,255,255,.5)"],[384,130,220,"rgba(190,240,255,.45)"],[240,520,280,"rgba(255,255,255,.32)"]]){
+  for (const [lx, ly, lr, lc] of [[96,150,215,"rgba(255,45,120,.38)"],[384,130,225,"rgba(0,229,255,.42)"],[240,535,285,"rgba(124,77,255,.34)"]]){
     const pool = ctx.createRadialGradient(lx, ly, 8, lx, ly, lr);
     pool.addColorStop(0, lc); pool.addColorStop(1, "rgba(255,255,255,0)");
     ctx.fillStyle = pool; ctx.beginPath(); ctx.ellipse(lx, ly, lr, lr*0.62, 0, 0, Math.PI*2); ctx.fill();
   }
   // Long diagonal gloss streaks, like arena lights raking across the sheet
   const sheen = ctx.createLinearGradient(0, 0, W, H);
-  sheen.addColorStop(0, "rgba(255,255,255,.5)"); sheen.addColorStop(.3, "rgba(255,255,255,0)");
-  sheen.addColorStop(.52, "rgba(140,255,226,.16)"); sheen.addColorStop(.72, "rgba(255,255,255,.22)");
-  sheen.addColorStop(1, "rgba(150,110,255,.12)");
+  sheen.addColorStop(0, "rgba(255,255,255,.26)"); sheen.addColorStop(.3, "rgba(255,255,255,0)");
+  sheen.addColorStop(.52, "rgba(0,229,255,.20)"); sheen.addColorStop(.72, "rgba(255,45,120,.16)");
+  sheen.addColorStop(1, "rgba(124,77,255,.24)");
   ctx.fillStyle = sheen; ctx.fillRect(0, 0, W, H);
-  // Pebbled ice texture: thousands of frozen droplets catch the light
-  for (let i = 0; i < 520; i++){
-    const px = (i*173.3) % W, py = (i*291.7) % H;
-    ctx.fillStyle = i % 4 ? "rgba(255,255,255,.55)" : "rgba(120,180,230,.4)";
-    ctx.beginPath(); ctx.arc(px, py, 1 + (i % 3)*0.55, 0, Math.PI*2); ctx.fill();
+  // Frost grain in three depths: fine sparkle, blue pits, long brushed streaks
+  for (let i = 0; i < 1500; i++){
+    const px = SIDE + ((i*173.3) % (W - SIDE*2)), py = (i*291.7) % H;
+    ctx.fillStyle = i % 7 === 0 ? "rgba(255,45,120,.55)" : i % 5 ? "rgba(190,248,255,.38)" : "rgba(0,229,255,.34)";
+    ctx.beginPath(); ctx.arc(px, py, .6 + (i % 3)*0.5, 0, Math.PI*2); ctx.fill();
+  }
+  ctx.lineCap = "round";
+  for (let i = 0; i < 46; i++){
+    const sx = 36 + (i*53) % (W-90), sy = (i*97) % H, len = 22 + (i%5)*16;
+    ctx.strokeStyle = i % 3 ? "rgba(255,255,255,.13)" : "rgba(46,88,132,.16)";
+    ctx.lineWidth = i % 6 ? 1 : 2.2;
+    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + len*.28, sy + len); ctx.stroke();
   }
   // Skate scratches and old stone tracks worn into the sheet
   ctx.lineCap = "round";
@@ -699,98 +779,200 @@ function drawRink(){
   }
   // Arena boards: dark glass walls with a glowing top rail and ad glow
   const board = ctx.createLinearGradient(0, 0, SIDE, 0);
-  board.addColorStop(0, "#050f24"); board.addColorStop(.7, "#123d6e"); board.addColorStop(1, "#2a6aa8");
+  board.addColorStop(0, "#120018"); board.addColorStop(.62, "#4a0030"); board.addColorStop(1, "#ff2d78");
   ctx.fillStyle = board; ctx.fillRect(0, 0, SIDE - 6, H);
   const boardR = ctx.createLinearGradient(W, 0, W - SIDE, 0);
-  boardR.addColorStop(0, "#050f24"); boardR.addColorStop(.7, "#123d6e"); boardR.addColorStop(1, "#2a6aa8");
+  boardR.addColorStop(0, "#001018"); boardR.addColorStop(.62, "#003b66"); boardR.addColorStop(1, "#00cfff");
   ctx.fillStyle = boardR; ctx.fillRect(W - SIDE + 6, 0, SIDE - 6, H);
   for (let i = 0; i < 110; i++){
     ctx.fillStyle = i % 3 ? "rgba(170,230,255,.6)" : "rgba(255,214,130,.85)";
     ctx.beginPath(); ctx.arc(4 + (i*7)%12, (i*83)%H, 1.5, 0, Math.PI*2); ctx.fill();
     ctx.beginPath(); ctx.arc(W - 16 + (i*5)%12, (i*97+40)%H, 1.5, 0, Math.PI*2); ctx.fill();
   }
-  ctx.save(); ctx.shadowColor = "rgba(80,255,216,.95)"; ctx.shadowBlur = 9;
-  ctx.fillStyle = "#6effd8";
-  ctx.fillRect(SIDE - 8, 0, 2.5, H); ctx.fillRect(W - SIDE + 5.5, 0, 2.5, H);
+  ctx.save(); ctx.shadowBlur = 14;
+  ctx.shadowColor = "#ff2d78"; ctx.fillStyle = "#ff8fbe";
+  ctx.fillRect(SIDE - 9, 0, 3, H);
+  ctx.shadowColor = "#00e5ff"; ctx.fillStyle = "#8ff7ff";
+  ctx.fillRect(W - SIDE + 6, 0, 3, H);
+  // Reactor pylons / clamp teeth gripping the runway
+  for (let y = 42; y < H; y += 92){
+    ctx.shadowColor = "#ff2d78"; ctx.fillStyle = "#2a0a34";
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(SIDE + 4, y + 13); ctx.lineTo(0, y + 28); ctx.closePath(); ctx.fill();
+    ctx.shadowColor = "#00e5ff"; ctx.fillStyle = "#062a44";
+    ctx.beginPath(); ctx.moveTo(W, y + 34); ctx.lineTo(W - SIDE - 4, y + 47); ctx.lineTo(W, y + 62); ctx.closePath(); ctx.fill();
+  }
+  ctx.restore();
+  // LED ribbon text running down both boards, like a televised final
+  ctx.save(); ctx.font = "800 10px sans-serif"; ctx.fillStyle = "rgba(190,225,255,.78)"; ctx.textAlign = "center";
+  ctx.translate(11, H/2); ctx.rotate(-Math.PI/2);
+  ctx.fillText("R X - 0 1   •   R E A C T O R   A R E N A   •   L I V E", 0, 3);
+  ctx.restore();
+  ctx.save(); ctx.font = "800 10px sans-serif"; ctx.fillStyle = "rgba(255,226,160,.8)"; ctx.textAlign = "center";
+  ctx.translate(W - 11, H/2); ctx.rotate(Math.PI/2);
+  ctx.fillText("A I   T I T A N   •   P L A S M A   S W E E P   •   1 0   E N D S", 0, 3);
   ctx.restore();
   // Crowd tiers behind the house: rows of heads, a few phone lights
   const crowdG = ctx.createLinearGradient(0, 0, 0, 40);
   crowdG.addColorStop(0, "rgba(6,18,42,.92)"); crowdG.addColorStop(1, "rgba(6,18,42,0)");
   ctx.fillStyle = crowdG; ctx.fillRect(SIDE - 6, 0, W - SIDE*2 + 12, 42);
   for (let row = 0; row < 3; row++) for (let i = 0; i < 36; i++){
-    ctx.fillStyle = ["#ffd23e","#7fd4ff","#ff8a7a","#b8ffd9","#e8c8ff","#f2f6ff"][(i*2 + row*3) % 6];
+    ctx.fillStyle = ["#00e5ff","#ff2d78","#ffffff","#7c4dff","#ffb300","#8ff7ff"][(i*2 + row*3) % 6];
     ctx.globalAlpha = 0.55 + row * 0.2;
     ctx.beginPath(); ctx.arc(36 + i*11.8 + (row%2)*6, 8 + row*9, 3.2, 0, Math.PI*2); ctx.fill();
   }
   ctx.globalAlpha = 1;
   // Team banners with stitched edge and drop shadow
-  for (const [bx, col, label] of [[50, "#c22444", "GO RED!"], [W - 162, "#0a8a6e", "GO GOLD!"]]){
+  for (const [bx, col, label] of [[42, "#b4004d", "◆ RX-01 MECHA"], [W - 170, "#8a4d00", "AI TITAN ◆"]]){
     ctx.save(); ctx.shadowColor = "rgba(0,0,0,.4)"; ctx.shadowBlur = 7; ctx.shadowOffsetY = 3;
     const bg2 = ctx.createLinearGradient(0, 34, 0, 54);
     bg2.addColorStop(0, col); bg2.addColorStop(1, "rgba(0,0,0,.28)");
     ctx.fillStyle = bg2;
-    ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(bx, 34, 112, 19, 5); else ctx.rect(bx, 34, 112, 19); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(bx + 10, 34); ctx.lineTo(bx + 128, 34); ctx.lineTo(bx + 118, 53); ctx.lineTo(bx, 53); ctx.closePath(); ctx.fill();
     ctx.restore();
-    ctx.strokeStyle = "rgba(255,255,255,.65)"; ctx.lineWidth = 1; ctx.setLineDash([4,3]);
-    ctx.strokeRect(bx + 3, 37, 106, 13); ctx.setLineDash([]);
+    ctx.strokeStyle = "rgba(255,255,255,.75)"; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(bx + 12, 37); ctx.lineTo(bx + 122, 37); ctx.lineTo(bx + 114, 50); ctx.lineTo(bx + 5, 50); ctx.closePath(); ctx.stroke();
     ctx.fillStyle = "#fff"; ctx.font = "950 11.5px sans-serif"; ctx.textAlign = "center";
-    ctx.fillText(label, bx + 56, 47.5);
+    ctx.fillText(label, bx + 64, 47.5);
   }
   const spot = ctx.createRadialGradient(HOUSE.x, HOUSE.y, 30, HOUSE.x, HOUSE.y, 260);
   spot.addColorStop(0, "rgba(255,246,200,.34)"); spot.addColorStop(1, "rgba(255,246,200,0)");
   ctx.fillStyle = spot; ctx.beginPath(); ctx.arc(HOUSE.x, HOUSE.y, 260, 0, Math.PI*2); ctx.fill();
   // Painted ice logos fill the mid-sheet so the sheet never reads empty
-  ctx.save(); ctx.globalAlpha = .16; ctx.fillStyle = "#0a4a7a"; ctx.font = "900 30px sans-serif";
-  ctx.fillText("CURLING CLASH", W/2, 452);
-  ctx.font = "900 15px sans-serif"; ctx.fillText("🥌  AURORA ICE ARENA  🥌", W/2, 478);
-  ctx.globalAlpha = .12; ctx.strokeStyle = "#0a4a7a"; ctx.lineWidth = 5;
-  ctx.beginPath(); ctx.arc(W/2, 560, 58, 0, Math.PI*2); ctx.stroke();
-  ctx.beginPath(); ctx.arc(W/2, 560, 34, 0, Math.PI*2); ctx.stroke(); ctx.restore();
-  ctx.strokeStyle = "rgba(90,150,200,0.5)"; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(W/2, 18); ctx.lineTo(W/2, H - 18); ctx.stroke();
-  // The house: painted rings under glassy ice, each with its own light falloff
-  ctx.beginPath(); ctx.ellipse(HOUSE.x, HOUSE.y + 7, RING_R[0] + 9, RING_R[0] * 0.97, 0, 0, Math.PI*2);
-  ctx.fillStyle = "rgba(24,72,128,.24)"; ctx.fill();
+  ctx.save(); ctx.globalAlpha = .34; ctx.fillStyle = "#8ff7ff"; ctx.font = "italic 950 36px sans-serif"; ctx.textAlign = "center";
+  ctx.shadowColor = "#00e5ff"; ctx.shadowBlur = 16;
+  ctx.fillText("MECHA CURLING", W/2, 456);
+  ctx.font = "900 13px sans-serif"; ctx.fillStyle = "#ff8fbe"; ctx.shadowColor = "#ff2d78";
+  ctx.fillText("—  R E A C T O R   A R E N A  —", W/2, 482);
+  ctx.shadowBlur = 0; ctx.globalAlpha = .28; ctx.strokeStyle = "#00e5ff"; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.arc(W/2, 566, 60, 0, Math.PI*2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(W/2, 566, 35, 0, Math.PI*2); ctx.stroke();
+  ctx.globalAlpha = .55; ctx.fillStyle = "#ff2d78";
+  ctx.beginPath(); ctx.arc(W/2, 566, 9, 0, Math.PI*2); ctx.fill(); ctx.restore();
+  ctx.strokeStyle = "rgba(0,229,255,0.65)"; ctx.lineWidth = 2; ctx.setLineDash([14,10]);
+  ctx.beginPath(); ctx.moveTo(W/2, 18); ctx.lineTo(W/2, H - 18); ctx.stroke(); ctx.setLineDash([]);
+  // Hologram house: reactor rings floating over a dark energy well
+  ctx.beginPath(); ctx.ellipse(HOUSE.x, HOUSE.y + 9, RING_R[0] + 16, RING_R[0] * 0.98, 0, 0, Math.PI*2);
+  ctx.fillStyle = "rgba(0,229,255,.20)"; ctx.fill();
+  ctx.beginPath(); ctx.ellipse(HOUSE.x, HOUSE.y + 5, RING_R[0] + 8, RING_R[0] * 0.97, 0, 0, Math.PI*2);
+  ctx.fillStyle = "rgba(2,8,34,.72)"; ctx.fill();
   const ringPaint = [
-    ["#5db4f5", "#1f7fe0", "#0f4f96"],
-    ["#ffffff", "#f2f9ff", "#c3dcee"],
-    ["#ff8a72", "#ef3b2c", "#a81c10"],
-    ["#ffffff", "#fff8ea", "#e2d3ac"]
+    ["#8ff7ff", "#008cff", "#001a66"],
+    ["#ffffff", "#b8f4ff", "#276b8f"],
+    ["#ff8fbe", "#ff1744", "#4a0018"],
+    ["#fff8e1", "#ffb300", "#5c2e00"]
   ];
-  ctx.save(); ctx.shadowColor = "rgba(40,160,255,.5)"; ctx.shadowBlur = 24;
+  ctx.save(); ctx.shadowColor = "rgba(0,229,255,.85)"; ctx.shadowBlur = 28;
   for (let i = 0; i < 4; i++){
     const rg = ctx.createRadialGradient(HOUSE.x - RING_R[i]*0.38, HOUSE.y - RING_R[i]*0.42, RING_R[i]*0.12,
                                         HOUSE.x, HOUSE.y, RING_R[i]);
     rg.addColorStop(0, ringPaint[i][0]); rg.addColorStop(0.62, ringPaint[i][1]); rg.addColorStop(1, ringPaint[i][2]);
     ctx.beginPath(); ctx.arc(HOUSE.x, HOUSE.y, RING_R[i], 0, Math.PI*2);
     ctx.fillStyle = rg; ctx.fill();
-    ctx.strokeStyle = "rgba(22,64,110,.5)"; ctx.lineWidth = 1.6; ctx.stroke();
+    ctx.strokeStyle = ["#00e5ff","#dffcff","#ff2d78","#ffb300"][i]; ctx.lineWidth = 2.6; ctx.stroke();
+    // Segmented hologram ticks make each ring read as projected machinery
+    ctx.save(); ctx.translate(HOUSE.x, HOUSE.y); ctx.rotate(i * .42);
+    ctx.strokeStyle = "rgba(255,255,255,.72)"; ctx.lineWidth = 3;
+    for (let t = 0; t < 18; t++){
+      const a = t / 18 * Math.PI * 2;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(a) * (RING_R[i] - 7), Math.sin(a) * (RING_R[i] - 7));
+      ctx.lineTo(Math.cos(a) * (RING_R[i] - 2), Math.sin(a) * (RING_R[i] - 2));
+      ctx.stroke();
+    }
+    ctx.restore();
     ctx.beginPath(); ctx.arc(HOUSE.x, HOUSE.y, RING_R[i] - 2.5, Math.PI*1.08, Math.PI*1.62);
-    ctx.strokeStyle = "rgba(255,255,255,.65)"; ctx.lineWidth = 2.4; ctx.stroke();
+    ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.lineWidth = 2.4; ctx.stroke();
   }
   ctx.restore();
+  // Glass over the paint: broad diagonal reflection + inner rim shadow = depth
+  ctx.save(); ctx.beginPath(); ctx.arc(HOUSE.x, HOUSE.y, RING_R[0], 0, Math.PI*2); ctx.clip();
+  const glass = ctx.createLinearGradient(HOUSE.x - RING_R[0], HOUSE.y - RING_R[0], HOUSE.x + RING_R[0], HOUSE.y + RING_R[0]);
+  glass.addColorStop(0, "rgba(143,247,255,.34)"); glass.addColorStop(.34, "rgba(255,255,255,.04)");
+  glass.addColorStop(.55, "rgba(255,45,120,.10)"); glass.addColorStop(1, "rgba(2,8,34,.38)");
+  ctx.fillStyle = glass; ctx.fillRect(HOUSE.x - RING_R[0], HOUSE.y - RING_R[0], RING_R[0]*2, RING_R[0]*2);
+  ctx.restore();
+  ctx.save(); ctx.shadowColor = "#00e5ff"; ctx.shadowBlur = 18;
+  ctx.beginPath(); ctx.arc(HOUSE.x, HOUSE.y, RING_R[0] - 1, 0, Math.PI*2);
+  ctx.strokeStyle = "#8ff7ff"; ctx.lineWidth = 3.4; ctx.stroke();
+  ctx.shadowColor = "#ff2d78";
+  ctx.beginPath(); ctx.arc(HOUSE.x, HOUSE.y, RING_R[0] + 5, 0, Math.PI*2);
+  ctx.strokeStyle = "rgba(255,45,120,.85)"; ctx.lineWidth = 2.2; ctx.setLineDash([18,10]); ctx.stroke(); ctx.setLineDash([]);
+  ctx.restore();
+  // Four shield emitters anchor the hologram house
+  for (const a of [Math.PI*.25, Math.PI*.75, Math.PI*1.25, Math.PI*1.75]){
+    const ex = HOUSE.x + Math.cos(a) * (RING_R[0] + 13), ey = HOUSE.y + Math.sin(a) * (RING_R[0] + 13);
+    ctx.save(); ctx.translate(ex, ey); ctx.rotate(a + Math.PI/2);
+    ctx.fillStyle = "#111936"; ctx.strokeStyle = "#00e5ff"; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(-13, 8); ctx.lineTo(0, -11); ctx.lineTo(13, 8); ctx.lineTo(6, 13); ctx.lineTo(-6, 13); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#ff2d78"; ctx.beginPath(); ctx.arc(0, 2, 3.6, 0, Math.PI*2); ctx.fill();
+    ctx.restore();
+  }
   // Golden button with a breathing halo so the target always reads first
   const halo = 13 + Math.sin(performance.now()/420) * 3;
-  const hg2 = ctx.createRadialGradient(HOUSE.x, HOUSE.y, 2, HOUSE.x, HOUSE.y, halo + 12);
-  hg2.addColorStop(0, "rgba(255,224,110,.85)"); hg2.addColorStop(1, "rgba(255,210,62,0)");
+  const hg2 = ctx.createRadialGradient(HOUSE.x, HOUSE.y, 2, HOUSE.x, HOUSE.y, halo + 16);
+  hg2.addColorStop(0, "rgba(255,255,255,.95)"); hg2.addColorStop(.35, "rgba(255,45,120,.72)"); hg2.addColorStop(1, "rgba(255,45,120,0)");
   ctx.fillStyle = hg2; ctx.beginPath(); ctx.arc(HOUSE.x, HOUSE.y, halo + 12, 0, Math.PI*2); ctx.fill();
   const btnG = ctx.createRadialGradient(HOUSE.x - 3, HOUSE.y - 3, 1, HOUSE.x, HOUSE.y, 9);
-  btnG.addColorStop(0, "#fff6bc"); btnG.addColorStop(0.55, "#ffd23e"); btnG.addColorStop(1, "#c98a04");
-  ctx.beginPath(); ctx.arc(HOUSE.x, HOUSE.y, 8, 0, Math.PI*2);
-  ctx.fillStyle = btnG; ctx.fill();
-  ctx.strokeStyle = "rgba(130,80,0,.8)"; ctx.lineWidth = 2; ctx.stroke();
-  ctx.strokeStyle = "rgba(224,58,42,0.65)"; ctx.lineWidth = 3;
+  btnG.addColorStop(0, "#ffffff"); btnG.addColorStop(0.38, "#ff8fbe"); btnG.addColorStop(0.72, "#ff1744"); btnG.addColorStop(1, "#4a0018");
+  ctx.save(); ctx.shadowColor = "#ff2d78"; ctx.shadowBlur = 20;
+  ctx.beginPath(); ctx.arc(HOUSE.x, HOUSE.y, 9, 0, Math.PI*2);
+  ctx.fillStyle = btnG; ctx.fill(); ctx.restore();
+  ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.stroke();
+  ctx.save(); ctx.shadowBlur = 12;
+  ctx.shadowColor = "#ff2d78"; ctx.strokeStyle = "rgba(255,45,120,.9)"; ctx.lineWidth = 3;
   ctx.beginPath(); ctx.moveTo(SIDE, HOUSE.y); ctx.lineTo(W - SIDE, HOUSE.y); ctx.stroke();
+  ctx.shadowColor = "#00e5ff"; ctx.strokeStyle = "rgba(0,229,255,.85)";
   ctx.beginPath(); ctx.moveTo(SIDE, BACK_Y + 12); ctx.lineTo(W - SIDE, BACK_Y + 12); ctx.stroke();
-  ctx.fillStyle = "rgba(224,58,42,0.8)";
+  // Plasma gate instead of a painted hog line
+  const gate = ctx.createLinearGradient(SIDE, 0, W - SIDE, 0);
+  gate.addColorStop(0, "#ff2d78"); gate.addColorStop(.5, "#ffffff"); gate.addColorStop(1, "#00e5ff");
+  ctx.shadowColor = "#ff2d78"; ctx.fillStyle = gate;
   ctx.fillRect(SIDE, HOG_Y - 4, W - SIDE*2, 8);
-  ctx.fillStyle = "rgba(160,30,20,0.85)";
-  ctx.font = "bold 11px sans-serif"; ctx.textAlign = "left";
-  ctx.fillText("HOG LINE", SIDE + 6, HOG_Y - 10);
-  ctx.fillStyle = "#33506e";
-  ctx.beginPath();
-  if (ctx.roundRect) ctx.roundRect(HACK.x - 26, HACK.y + 16, 52, 10, 5); else ctx.rect(HACK.x - 26, HACK.y + 16, 52, 10);
-  ctx.fill();
+  for (let x = SIDE + 12; x < W - SIDE; x += 28){
+    ctx.beginPath(); ctx.moveTo(x, HOG_Y - 12); ctx.lineTo(x + 9, HOG_Y); ctx.lineTo(x, HOG_Y + 12); ctx.closePath(); ctx.fill();
+  }
+  ctx.restore();
+  ctx.fillStyle = "#ff8fbe";
+  ctx.font = "950 11px sans-serif"; ctx.textAlign = "left";
+  ctx.fillText("⚡ PLASMA GATE", SIDE + 8, HOG_Y - 16);
+  // Armored launch dock under the hack
+  ctx.save(); ctx.translate(HACK.x, HACK.y + 22);
+  ctx.fillStyle = "#0b1230"; ctx.strokeStyle = "#00e5ff"; ctx.lineWidth = 2;
+  ctx.shadowColor = "#00e5ff"; ctx.shadowBlur = 14;
+  ctx.beginPath(); ctx.moveTo(-58, 10); ctx.lineTo(-38, -8); ctx.lineTo(38, -8); ctx.lineTo(58, 10); ctx.lineTo(42, 18); ctx.lineTo(-42, 18); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.shadowBlur = 0; ctx.fillStyle = "#ff2d78";
+  for (const dx of [-34, -12, 12, 34]) ctx.fillRect(dx - 5, 2, 10, 4);
+  ctx.restore();
+}
+function drawMechaOverlay(){
+  const t = performance.now() / 1000;
+  ctx.save();
+  // Rotating hologram reticles around the reactor house
+  for (const [r, col, speed, dash] of [[RING_R[0] + 15, "rgba(0,229,255,.72)", .32, [26,14]], [RING_R[0] + 25, "rgba(255,45,120,.55)", -.2, [8,18]]]){
+    ctx.beginPath(); ctx.arc(HOUSE.x, HOUSE.y, r, t * speed, t * speed + Math.PI * 2);
+    ctx.strokeStyle = col; ctx.lineWidth = 2.4; ctx.setLineDash(dash); ctx.lineDashOffset = -t * 34;
+    ctx.shadowColor = col; ctx.shadowBlur = 10; ctx.stroke();
+  }
+  ctx.setLineDash([]); ctx.shadowBlur = 0;
+  // Energy pulses race up both reactor rails
+  for (let i = 0; i < 7; i++){
+    const y = H - ((t * 150 + i * 118) % (H + 80));
+    const a = Math.max(0, Math.min(1, y / 90, (H - y) / 90));
+    ctx.globalAlpha = a;
+    ctx.fillStyle = "#ff8fbe"; ctx.shadowColor = "#ff2d78"; ctx.shadowBlur = 16;
+    ctx.beginPath(); ctx.arc(SIDE - 7, y, 3.4, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = "#8ff7ff"; ctx.shadowColor = "#00e5ff";
+    ctx.beginPath(); ctx.arc(W - SIDE + 7, H - y, 3.4, 0, Math.PI*2); ctx.fill();
+  }
+  ctx.globalAlpha = 1; ctx.shadowBlur = 0;
+  // Scan sweep across the hologram house
+  const scanY = HOUSE.y - RING_R[0] + ((t * 54) % (RING_R[0] * 2));
+  const scan = ctx.createLinearGradient(HOUSE.x - RING_R[0], 0, HOUSE.x + RING_R[0], 0);
+  scan.addColorStop(0, "rgba(0,229,255,0)"); scan.addColorStop(.5, "rgba(143,247,255,.34)"); scan.addColorStop(1, "rgba(0,229,255,0)");
+  ctx.save(); ctx.beginPath(); ctx.arc(HOUSE.x, HOUSE.y, RING_R[0], 0, Math.PI*2); ctx.clip();
+  ctx.fillStyle = scan; ctx.fillRect(HOUSE.x - RING_R[0], scanY - 5, RING_R[0] * 2, 10);
+  ctx.restore();
+  ctx.restore();
 }
 function drawRinkCached(){
   if (!rinkCache){
@@ -804,7 +986,8 @@ function drawRinkCached(){
   ctx.drawImage(rinkCache, 0, 0, W, H);
 }
 function drawStone(s){
-  const col = s.team === "you" ? ["#ffb09c","#e8351f","#7d1006"] : ["#fff3a6","#f0b40e","#7a5202"];
+  const col = s.team === "you" ? ["#ff8fbe","#ff1744","#4a0018"] : ["#fff59d","#ff9100","#4a2400"];
+  const coreCol = s.team === "you" ? "#ff2d78" : "#ffb300";
   const speedNow = Math.hypot(s.vx || 0, s.vy || 0);
   // Soft contact shadow + faint team-colour reflection smeared on the ice
   const sh = ctx.createRadialGradient(s.x + 3, s.y + 7, 3, s.x + 3, s.y + 7, STONE_R + 9);
@@ -812,22 +995,24 @@ function drawStone(s){
   ctx.fillStyle = sh;
   ctx.beginPath(); ctx.ellipse(s.x + 3, s.y + 7, STONE_R + 9, (STONE_R + 9)*0.78, 0, 0, Math.PI*2); ctx.fill();
   ctx.beginPath(); ctx.ellipse(s.x, s.y + STONE_R + 7, STONE_R*0.92, 6.5, 0, 0, Math.PI*2);
-  ctx.fillStyle = s.team === "you" ? "rgba(232,53,31,.20)" : "rgba(240,180,14,.24)"; ctx.fill();
-  if (speedNow > 130){ // motion glow ring while the stone is flying
-    ctx.beginPath(); ctx.arc(s.x, s.y, STONE_R + 5, 0, Math.PI*2);
-    ctx.strokeStyle = s.team === "you" ? "rgba(255,110,80,.55)" : "rgba(255,210,80,.6)";
-    ctx.lineWidth = 3.5; ctx.stroke();
-  }
-  // Granite body: dark running band at the base, polished dome on top
+  ctx.fillStyle = s.team === "you" ? "rgba(255,45,120,.34)" : "rgba(255,179,0,.36)"; ctx.fill();
+  // Reactor aura always on; it flares hard at speed
+  ctx.save(); ctx.shadowColor = coreCol; ctx.shadowBlur = speedNow > 130 ? 24 : 13;
+  ctx.beginPath(); ctx.arc(s.x, s.y, STONE_R + 4.5, 0, Math.PI*2);
+  ctx.strokeStyle = s.team === "you" ? "rgba(255,45,120,.78)" : "rgba(255,179,0,.82)";
+  ctx.lineWidth = speedNow > 130 ? 4 : 2.6; ctx.setLineDash([9,6]);
+  ctx.lineDashOffset = -performance.now() / 28; ctx.stroke(); ctx.setLineDash([]);
+  ctx.restore();
+  // Armored shell: gunmetal plates over a glowing reactor body
   const g = ctx.createRadialGradient(s.x - 7, s.y - 9, 3, s.x, s.y + 2, STONE_R + 3);
-  g.addColorStop(0, "#ffffff"); g.addColorStop(0.42, "#dbe5ee");
-  g.addColorStop(0.78, "#9db2c6"); g.addColorStop(1, "#647e97");
+  g.addColorStop(0, "#f4fbff"); g.addColorStop(0.34, "#8ea6c2");
+  g.addColorStop(0.72, "#263653"); g.addColorStop(1, "#050816");
   ctx.beginPath(); ctx.arc(s.x, s.y, STONE_R, 0, Math.PI*2);
   ctx.fillStyle = g; ctx.fill();
-  ctx.strokeStyle = "rgba(38,62,90,.85)"; ctx.lineWidth = 1.8; ctx.stroke();
+  ctx.strokeStyle = coreCol; ctx.lineWidth = 2.2; ctx.stroke();
   ctx.save(); ctx.beginPath(); ctx.arc(s.x, s.y, STONE_R, 0, Math.PI*2); ctx.clip();
-  const band = ctx.createLinearGradient(0, s.y + STONE_R*0.28, 0, s.y + STONE_R);
-  band.addColorStop(0, "rgba(52,76,102,0)"); band.addColorStop(1, "rgba(40,62,88,.62)");
+  const band = ctx.createLinearGradient(0, s.y + STONE_R*0.2, 0, s.y + STONE_R);
+  band.addColorStop(0, "rgba(5,8,22,0)"); band.addColorStop(1, "rgba(5,8,22,.82)");
   ctx.fillStyle = band; ctx.fillRect(s.x - STONE_R, s.y, STONE_R*2, STONE_R);
   ctx.restore();
   // Coloured top cap with a glossy dome falloff
@@ -836,22 +1021,34 @@ function drawStone(s){
   cg.addColorStop(0, col[0]); cg.addColorStop(0.5, col[1]); cg.addColorStop(1, col[2]);
   ctx.fillStyle = cg; ctx.fill();
   ctx.strokeStyle = "rgba(0,0,0,.28)"; ctx.lineWidth = 1.2; ctx.stroke();
-  // Granite speckle + running band so stones read as polished rock, not coins
+  // Armor seams, rivets and circuit vents over the reactor cap
   ctx.save(); ctx.beginPath(); ctx.arc(s.x, s.y, STONE_R, 0, Math.PI*2); ctx.clip();
-  for (let i = 0; i < 26; i++){
-    const a = i * 2.399, rr = 3 + (i * 7 % 13);
-    ctx.fillStyle = i % 3 ? "rgba(70,90,110,.4)" : "rgba(255,255,255,.55)";
-    ctx.beginPath(); ctx.arc(s.x + Math.cos(a)*rr, s.y + Math.sin(a)*rr*.9, 1.15, 0, Math.PI*2); ctx.fill();
+  ctx.translate(s.x, s.y); ctx.rotate(s.angle || 0);
+  ctx.strokeStyle = "rgba(5,8,22,.72)"; ctx.lineWidth = 2;
+  for (let i = 0; i < 6; i++){
+    const a = i / 6 * Math.PI * 2;
+    ctx.beginPath(); ctx.moveTo(Math.cos(a) * 6, Math.sin(a) * 6);
+    ctx.lineTo(Math.cos(a) * (STONE_R - 1), Math.sin(a) * (STONE_R - 1)); ctx.stroke();
+    ctx.fillStyle = "#dffcff";
+    ctx.beginPath(); ctx.arc(Math.cos(a + .52) * (STONE_R - 4), Math.sin(a + .52) * (STONE_R - 4), 1.5, 0, Math.PI*2); ctx.fill();
   }
-  ctx.strokeStyle = "rgba(40,60,85,.55)"; ctx.lineWidth = 3;
-  ctx.beginPath(); ctx.arc(s.x, s.y, STONE_R - 2, Math.PI*.15, Math.PI*.85); ctx.stroke();
+  ctx.strokeStyle = coreCol; ctx.lineWidth = 2.4;
+  ctx.beginPath(); ctx.arc(0, 0, STONE_R - 3.2, Math.PI*.08, Math.PI*.92); ctx.stroke();
   ctx.restore();
+  // White-hot reactor core punches through the handle shadow
+  ctx.save(); ctx.shadowColor = coreCol; ctx.shadowBlur = 16;
+  const core = ctx.createRadialGradient(s.x, s.y - 2, 1, s.x, s.y - 2, 8);
+  core.addColorStop(0, "#ffffff"); core.addColorStop(.38, col[0]); core.addColorStop(1, coreCol);
+  ctx.fillStyle = core; ctx.beginPath(); ctx.arc(s.x, s.y - 2, 6.4, 0, Math.PI*2); ctx.fill();
+  ctx.restore();
+  ctx.strokeStyle = "rgba(255,255,255,.92)"; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.arc(s.x, s.y - 2, 6.4, 0, Math.PI*2); ctx.stroke();
   // Gooseneck handle: two steel posts and a grip bar, shadow first
   ctx.save(); ctx.translate(s.x, s.y - 1.5); ctx.rotate(s.angle);
   ctx.fillStyle = "rgba(24,40,62,.4)";
   ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(-11, 0, 22, 8, 4); else ctx.rect(-11, 0, 22, 8); ctx.fill();
   const steel = ctx.createLinearGradient(-9, 0, 9, 0);
-  steel.addColorStop(0, "#7e95ad"); steel.addColorStop(.5, "#f4f9ff"); steel.addColorStop(1, "#7289a1");
+  steel.addColorStop(0, "#263653"); steel.addColorStop(.5, "#ffffff"); steel.addColorStop(1, "#111936");
   ctx.fillStyle = steel;
   ctx.beginPath(); ctx.arc(-8.5, 1.5, 3.1, 0, Math.PI*2); ctx.fill();
   ctx.beginPath(); ctx.arc(8.5, 1.5, 3.1, 0, Math.PI*2); ctx.fill();
@@ -877,51 +1074,217 @@ function drawTacticAssist(){
   const t = tacticTarget("you");
   const pulse = 1 + Math.sin(performance.now()/300) * 0.12;
   ctx.beginPath(); ctx.arc(t.x, t.y, (t.stone ? STONE_R + 10 : 34) * pulse, 0, Math.PI*2);
-  ctx.strokeStyle = "rgba(255,140,40,0.95)"; ctx.lineWidth = 3; ctx.setLineDash([8,6]); ctx.stroke();
-  ctx.setLineDash([]);
-  ctx.fillStyle = "rgba(255,140,40,0.18)";
+  ctx.save(); ctx.shadowColor = "#ff2d78"; ctx.shadowBlur = 14;
+  ctx.strokeStyle = "rgba(255,45,120,0.98)"; ctx.lineWidth = 3.4; ctx.setLineDash([10,6]); ctx.stroke();
+  ctx.setLineDash([]); ctx.restore();
+  ctx.fillStyle = "rgba(255,45,120,0.20)";
   ctx.beginPath(); ctx.arc(t.x, t.y, (t.stone ? STONE_R + 10 : 34) * pulse, 0, Math.PI*2); ctx.fill();
   const label = TAC_INFO[tactic].label + " ZONE";
   const labelY = t.y - (t.stone ? STONE_R + 27 : 50);
   ctx.font = "950 12px sans-serif"; ctx.textAlign = "center";
   const labelW = ctx.measureText(label).width + 18;
-  ctx.fillStyle = "rgba(74,32,0,.88)";
+  ctx.fillStyle = "rgba(42,0,32,.92)";
   ctx.beginPath();
   if (ctx.roundRect) ctx.roundRect(t.x - labelW/2, labelY - 14, labelW, 20, 10);
   else ctx.rect(t.x - labelW/2, labelY - 14, labelW, 20);
   ctx.fill();
-  ctx.strokeStyle = "rgba(255,205,120,.9)"; ctx.lineWidth = 1.2; ctx.stroke();
-  ctx.fillStyle = "#fff3d6";
+  ctx.strokeStyle = "#ff2d78"; ctx.lineWidth = 1.6; ctx.stroke();
+  ctx.fillStyle = "#ffffff";
   ctx.fillText(label, t.x, labelY);
+}
+function drawMechaThrower(){
+  const t = performance.now() / 1000;
+  ctx.save(); ctx.translate(HACK.x - 86, HACK.y + 2); ctx.scale(1.48, 1.48);
+  ctx.lineCap = "round"; ctx.lineJoin = "round";
+  // Reactor shadow + magenta reflection
+  ctx.beginPath(); ctx.ellipse(-2, 34, 62, 9, 0, 0, Math.PI*2);
+  ctx.fillStyle = "rgba(2,6,24,.58)"; ctx.fill();
+  ctx.beginPath(); ctx.ellipse(2, 39, 48, 5, 0, 0, Math.PI*2);
+  ctx.fillStyle = "rgba(255,45,120,.28)"; ctx.fill();
+  // Backpack reactor + twin thrusters (flames breathe)
+  const flame = 10 + Math.sin(t * 18) * 3;
+  for (const fy of [-24, -6]){
+    const fg = ctx.createLinearGradient(-48, fy, -48 - flame - 22, fy);
+    fg.addColorStop(0, "#ffffff"); fg.addColorStop(.28, "#8ff7ff");
+    fg.addColorStop(.62, "#ff2d78"); fg.addColorStop(1, "rgba(255,45,120,0)");
+    ctx.fillStyle = fg;
+    ctx.beginPath(); ctx.moveTo(-47, fy - 5); ctx.lineTo(-50 - flame - 10, fy);
+    ctx.lineTo(-47, fy + 5); ctx.closePath(); ctx.fill();
+  }
+  ctx.fillStyle = "#111936"; ctx.strokeStyle = "#00e5ff"; ctx.lineWidth = 1.8;
+  ctx.beginPath(); ctx.moveTo(-48, -38); ctx.lineTo(-28, -44); ctx.lineTo(-22, -2);
+  ctx.lineTo(-32, 12); ctx.lineTo(-50, 4); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#263653"; ctx.fillRect(-45, -34, 13, 30);
+  ctx.save(); ctx.shadowColor = "#00e5ff"; ctx.shadowBlur = 14;
+  ctx.fillStyle = "#8ff7ff"; ctx.fillRect(-42, -30, 5, 22); ctx.restore();
+  ctx.fillStyle = "#ff2d78"; ctx.beginPath(); ctx.arc(-35, -39, 3.4, 0, Math.PI*2); ctx.fill();
+  // Armored legs in a deep delivery lunge
+  function limb(points, width, color){
+    ctx.strokeStyle = color; ctx.lineWidth = width;
+    ctx.beginPath(); ctx.moveTo(points[0][0], points[0][1]);
+    for (let i = 1; i < points.length; i++) ctx.lineTo(points[i][0], points[i][1]);
+    ctx.stroke();
+  }
+  limb([[-13,8],[-34,18],[-50,27]], 15, "#111936");
+  limb([[-13,6],[-32,15],[-47,23]], 9, "#31466e");
+  limb([[-8,10],[8,21],[27,25]], 16, "#111936");
+  limb([[-8,8],[8,18],[25,22]], 10, "#3d5a8a");
+  // Knee cores + heavy armored boots / slider skate
+  for (const [kx, ky] of [[-34,18],[8,21]]){
+    ctx.fillStyle = "#1b2a4d"; ctx.strokeStyle = "#00e5ff"; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.arc(kx, ky, 8, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#ff2d78"; ctx.beginPath(); ctx.arc(kx, ky, 3, 0, Math.PI*2); ctx.fill();
+  }
+  ctx.fillStyle = "#0b1230"; ctx.strokeStyle = "#8ff7ff"; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(-62,25); ctx.lineTo(-42,23); ctx.lineTo(-38,31); ctx.lineTo(-60,33); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(20,22); ctx.lineTo(43,24); ctx.lineTo(47,31); ctx.lineTo(22,32); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#00e5ff"; ctx.fillRect(20, 30.5, 27, 2.4);
+  // Angular torso armor: magenta chest plate over gunmetal frame
+  const chest = ctx.createLinearGradient(-28, -34, 24, 18);
+  chest.addColorStop(0, "#ff8fbe"); chest.addColorStop(.34, "#ff1744");
+  chest.addColorStop(.72, "#8e0038"); chest.addColorStop(1, "#2a0a34");
+  ctx.fillStyle = chest; ctx.strokeStyle = "#ffd6e7"; ctx.lineWidth = 1.7;
+  ctx.beginPath(); ctx.moveTo(-27,10); ctx.lineTo(-24,-24); ctx.lineTo(-4,-36);
+  ctx.lineTo(19,-27); ctx.lineTo(24,-4); ctx.lineTo(10,15); ctx.lineTo(-14,17);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = "rgba(5,8,22,.75)"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(-22,-10); ctx.lineTo(20,-16); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-14,14); ctx.lineTo(-2,-34); ctx.stroke();
+  ctx.strokeStyle = "#8ff7ff"; ctx.lineWidth = 2.4;
+  ctx.beginPath(); ctx.moveTo(-20,-24); ctx.lineTo(14,-29); ctx.stroke();
+  // Chest reactor core
+  ctx.save(); ctx.shadowColor = "#00e5ff"; ctx.shadowBlur = 18;
+  const core = ctx.createRadialGradient(-7, -12, 1, -7, -12, 10);
+  core.addColorStop(0, "#fff"); core.addColorStop(.42, "#8ff7ff"); core.addColorStop(1, "#0077ff");
+  ctx.fillStyle = core; ctx.beginPath(); ctx.arc(-7, -12, 7.5, 0, Math.PI*2); ctx.fill(); ctx.restore();
+  ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.arc(-7, -12, 7.5, 0, Math.PI*2); ctx.stroke();
+  // Balance arm + plasma broom planted behind
+  limb([[-16,-16],[-34,-2],[-39,15]], 13, "#111936");
+  limb([[-16,-18],[-32,-4],[-37,12]], 7, "#31466e");
+  ctx.strokeStyle = "#8ff7ff"; ctx.lineWidth = 4;
+  ctx.shadowColor = "#00e5ff"; ctx.shadowBlur = 12;
+  ctx.beginPath(); ctx.moveTo(-43,-8); ctx.lineTo(-31,27); ctx.stroke();
+  ctx.shadowBlur = 0;
+  const plasma = ctx.createLinearGradient(-48, 24, -14, 34);
+  plasma.addColorStop(0, "#ffffff"); plasma.addColorStop(.45, "#00e5ff"); plasma.addColorStop(1, "#ff2d78");
+  ctx.fillStyle = plasma;
+  ctx.beginPath(); ctx.moveTo(-50,25); ctx.lineTo(-15,25); ctx.lineTo(-10,34); ctx.lineTo(-45,34); ctx.closePath(); ctx.fill();
+  // Delivery arm: segmented armor reaching to the reactor stone
+  limb([[15,-20],[36,-10],[50,4]], 15, "#111936");
+  limb([[15,-22],[35,-13],[48,1]], 9, "#8e0038");
+  ctx.fillStyle = "#1b2a4d"; ctx.strokeStyle = "#ff8fbe"; ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.arc(34, -4, 8.5, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#00e5ff"; ctx.beginPath(); ctx.arc(34, -4, 3.2, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = "#263653"; ctx.strokeStyle = "#dffcff";
+  ctx.beginPath(); ctx.moveTo(43,2); ctx.lineTo(57,5); ctx.lineTo(58,14); ctx.lineTo(45,15); ctx.closePath(); ctx.fill(); ctx.stroke();
+  // Huge shoulder pauldron with RX-01 marking
+  const pauldron = ctx.createLinearGradient(-4, -42, 34, -14);
+  pauldron.addColorStop(0, "#ffffff"); pauldron.addColorStop(.28, "#8ea6c2");
+  pauldron.addColorStop(.68, "#263653"); pauldron.addColorStop(1, "#0b1230");
+  ctx.fillStyle = pauldron; ctx.strokeStyle = "#00e5ff"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(-11,-27); ctx.lineTo(-2,-46); ctx.lineTo(20,-42);
+  ctx.lineTo(27,-24); ctx.lineTo(13,-14); ctx.lineTo(-6,-15); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#ff2d78"; ctx.font = "950 9px sans-serif"; ctx.textAlign = "center";
+  ctx.fillText("RX-01", 8, -28);
+  ctx.fillStyle = "#00e5ff"; ctx.fillRect(-4, -20, 25, 3);
+  // Helmet: angular shell, cyan visor slit, magenta crest fin
+  ctx.fillStyle = "#ff2d78";
+  ctx.beginPath(); ctx.moveTo(2,-48); ctx.lineTo(18,-66); ctx.lineTo(24,-48); ctx.lineTo(12,-43); ctx.closePath(); ctx.fill();
+  const helm = ctx.createLinearGradient(0, -58, 30, -28);
+  helm.addColorStop(0, "#ffffff"); helm.addColorStop(.38, "#a9c2da");
+  helm.addColorStop(.74, "#263653"); helm.addColorStop(1, "#0b1230");
+  ctx.fillStyle = helm; ctx.strokeStyle = "#8ff7ff"; ctx.lineWidth = 1.8;
+  ctx.beginPath(); ctx.moveTo(0,-34); ctx.lineTo(4,-52); ctx.lineTo(19,-58);
+  ctx.lineTo(31,-47); ctx.lineTo(29,-31); ctx.lineTo(15,-25); ctx.lineTo(3,-27);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.save(); ctx.shadowColor = "#00e5ff"; ctx.shadowBlur = 14;
+  ctx.fillStyle = "#8ff7ff";
+  ctx.beginPath(); ctx.moveTo(13,-43); ctx.lineTo(30,-41); ctx.lineTo(27,-35); ctx.lineTo(12,-36); ctx.closePath(); ctx.fill();
+  ctx.restore();
+  ctx.fillStyle = "#ff2d78"; ctx.fillRect(5, -31, 18, 3);
+  ctx.restore();
 }
 function drawAim(){
   if (phase !== "aim" || turn !== "you") return;
   const pulse = 1 + Math.sin(performance.now()/280) * 0.08;
   ctx.beginPath(); ctx.arc(HACK.x, HACK.y, (STONE_R + 7) * pulse, 0, Math.PI*2);
-  ctx.strokeStyle = "rgba(47,127,208,0.75)"; ctx.lineWidth = 2.5; ctx.setLineDash([6,5]); ctx.stroke();
+  ctx.strokeStyle = "rgba(0,229,255,0.95)"; ctx.lineWidth = 3; ctx.setLineDash([8,5]); ctx.stroke();
+  ctx.beginPath(); ctx.arc(HACK.x, HACK.y, (STONE_R + 15) * pulse, performance.now()/500, performance.now()/500 + Math.PI*1.45);
+  ctx.strokeStyle = "rgba(255,45,120,.9)"; ctx.lineWidth = 3.4; ctx.stroke();
   ctx.setLineDash([]);
-  // Curler in delivery pose beside the hack anchors the lower sheet
-  ctx.save(); ctx.translate(HACK.x - 58, HACK.y + 6);
-  ctx.strokeStyle = "rgba(20,50,90,.3)"; ctx.lineWidth = 7; ctx.lineCap = "round";
-  ctx.beginPath(); ctx.moveTo(-16, 22); ctx.lineTo(20, 24); ctx.stroke();
-  ctx.strokeStyle = "#123d6e"; ctx.lineWidth = 8;
-  ctx.beginPath(); ctx.moveTo(-8, 18); ctx.lineTo(-30, 30); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(-4, 16); ctx.lineTo(18, 12); ctx.stroke();
-  ctx.fillStyle = "#d92c1c"; ctx.beginPath(); ctx.arc(-6, 2, 15, 0, Math.PI*2); ctx.fill();
-  ctx.fillStyle = "#ffd9b3"; ctx.beginPath(); ctx.arc(8, -10, 9, 0, Math.PI*2); ctx.fill();
-  ctx.fillStyle = "#123d6e"; ctx.beginPath(); ctx.arc(8, -14, 9, Math.PI, Math.PI*2); ctx.fill();
-  ctx.strokeStyle = "#8a5a2b"; ctx.lineWidth = 4;
-  ctx.beginPath(); ctx.moveTo(2, 6); ctx.lineTo(34, 18); ctx.stroke();
+  // RX-01 mecha thrower replaces the human curler entirely
+  drawMechaThrower();
+  if (false){ // legacy human figure retained only as unreachable reference
+  ctx.save(); ctx.translate(HACK.x - 72, HACK.y + 10); ctx.scale(1.28, 1.28);
+  // Long soft shadow + ice reflection of the athlete
+  ctx.beginPath(); ctx.ellipse(-4, 30, 52, 8, 0, 0, Math.PI*2);
+  ctx.fillStyle = "rgba(10,38,72,.34)"; ctx.fill();
+  ctx.beginPath(); ctx.ellipse(-2, 36, 40, 5, 0, 0, Math.PI*2);
+  ctx.fillStyle = "rgba(184,40,26,.16)"; ctx.fill();
+  ctx.lineCap = "round"; ctx.lineJoin = "round";
+  // Trailing leg stretched back, toe gripping the hack
+  ctx.strokeStyle = "#16283f"; ctx.lineWidth = 10;
+  ctx.beginPath(); ctx.moveTo(-14, 8); ctx.lineTo(-42, 24); ctx.stroke();
+  ctx.strokeStyle = "#22395a"; ctx.lineWidth = 7;
+  ctx.beginPath(); ctx.moveTo(-16, 5); ctx.lineTo(-40, 20); ctx.stroke();
+  // Trailing shoe
+  ctx.fillStyle = "#101c2e";
+  ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(-54, 20, 17, 7, 3); else ctx.rect(-54, 20, 17, 7); ctx.fill();
+  ctx.fillStyle = "#e8b84b"; ctx.fillRect(-54, 25.5, 17, 1.8);
+  // Slider leg folded under the body, knee low over the ice
+  ctx.strokeStyle = "#1b3050"; ctx.lineWidth = 11;
+  ctx.beginPath(); ctx.moveTo(-10, 10); ctx.lineTo(8, 20); ctx.lineTo(24, 22); ctx.stroke();
+  ctx.fillStyle = "#f2f6fb";
+  ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(20, 19, 19, 7.5, 3); else ctx.rect(20, 19, 19, 7.5); ctx.fill();
+  ctx.fillStyle = "#b8281a"; ctx.fillRect(20, 24.5, 19, 2);
+  // Torso: deep red team jacket with chest stripe and shaded side
+  const jacket = ctx.createLinearGradient(-24, -22, 16, 16);
+  jacket.addColorStop(0, "#e04a34"); jacket.addColorStop(.55, "#b8281a"); jacket.addColorStop(1, "#701206");
+  ctx.fillStyle = jacket;
+  ctx.beginPath();
+  ctx.moveTo(-24, 12); ctx.quadraticCurveTo(-28, -12, -10, -20);
+  ctx.quadraticCurveTo(8, -26, 16, -12); ctx.quadraticCurveTo(18, 2, 6, 12);
+  ctx.quadraticCurveTo(-10, 18, -24, 12); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = "rgba(255,233,168,.9)"; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(-22, -2); ctx.quadraticCurveTo(-4, -8, 15, -4); ctx.stroke();
+  ctx.strokeStyle = "rgba(255,255,255,.35)"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(-20, -13); ctx.quadraticCurveTo(-6, -20, 8, -18); ctx.stroke();
+  // Delivery arm reaching long toward the stone handle
+  ctx.strokeStyle = "#8f1c0e"; ctx.lineWidth = 9;
+  ctx.beginPath(); ctx.moveTo(10, -8); ctx.lineTo(34, 6); ctx.stroke();
+  ctx.strokeStyle = "#c93320"; ctx.lineWidth = 6;
+  ctx.beginPath(); ctx.moveTo(10, -10); ctx.lineTo(33, 4); ctx.stroke();
+  ctx.fillStyle = "#e8b48c"; ctx.beginPath(); ctx.arc(38, 8, 5.5, 0, Math.PI*2); ctx.fill();
+  // Balance arm trailing with the broom planted on the ice
+  ctx.strokeStyle = "#8f1c0e"; ctx.lineWidth = 8;
+  ctx.beginPath(); ctx.moveTo(-12, -8); ctx.lineTo(-30, 8); ctx.stroke();
+  ctx.strokeStyle = "#5a3a18"; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(-34, -2); ctx.lineTo(-22, 26); ctx.stroke();
+  const broomHead = ctx.createLinearGradient(0, 24, 0, 32);
+  broomHead.addColorStop(0, "#f2c14e"); broomHead.addColorStop(1, "#a87c1e");
+  ctx.fillStyle = broomHead;
+  ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(-36, 24, 28, 7, 3); else ctx.rect(-36, 24, 28, 7); ctx.fill();
+  // Head, cap with brim, focused profile
+  ctx.fillStyle = "#eebd94"; ctx.beginPath(); ctx.arc(14, -24, 10, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = "rgba(160,100,60,.35)"; ctx.beginPath(); ctx.arc(18, -20, 6, 0, Math.PI*2); ctx.fill();
+  const cap = ctx.createLinearGradient(2, -36, 26, -24);
+  cap.addColorStop(0, "#2a4a72"); cap.addColorStop(1, "#0e2038");
+  ctx.fillStyle = cap;
+  ctx.beginPath(); ctx.arc(13, -27, 10.5, Math.PI*0.95, Math.PI*2.05); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(16, -29, 15, 4.5, 2); else ctx.rect(16, -29, 15, 4.5); ctx.fill();
+  ctx.fillStyle = "#e8b84b"; ctx.beginPath(); ctx.arc(13, -36.5, 2.4, 0, Math.PI*2); ctx.fill();
   ctx.restore();
+  }
   drawStone({ x:HACK.x, y:HACK.y, team:"you", angle:0 });
   if (!drag) return;
   const v = aimVector(drag);
   $("powerFill").style.width = Math.round(v.power * 100) + "%";
-  ctx.strokeStyle = "rgba(224,58,42,0.8)"; ctx.lineWidth = 3;
-  ctx.beginPath(); ctx.moveTo(HACK.x, HACK.y); ctx.lineTo(drag.x, drag.y); ctx.stroke();
+  ctx.strokeStyle = "rgba(255,45,120,0.95)"; ctx.lineWidth = 3; ctx.setLineDash([5,5]);
+  ctx.beginPath(); ctx.moveTo(HACK.x, HACK.y); ctx.lineTo(drag.x, drag.y); ctx.stroke(); ctx.setLineDash([]);
   let px = HACK.x, py = HACK.y, vx = v.vx, vy = v.vy;
-  ctx.save(); ctx.shadowColor = "rgba(255,140,40,.85)"; ctx.shadowBlur = 9;
-  ctx.fillStyle = "rgba(255,122,26,0.92)";
+  ctx.save(); ctx.shadowColor = "rgba(0,229,255,.95)"; ctx.shadowBlur = 13;
+  ctx.fillStyle = "rgba(0,229,255,0.95)";
   for (let i = 0; i < 90; i++){
     const sp = Math.hypot(vx, vy);
     if (sp < 12) break;
@@ -941,8 +1304,10 @@ function drawAim(){
   }
   ctx.restore();
   ctx.beginPath(); ctx.arc(px, py, 10, 0, Math.PI*2);
-  ctx.fillStyle = "rgba(255,210,62,.28)"; ctx.fill();
-  ctx.strokeStyle = "rgba(224,58,42,0.9)"; ctx.lineWidth = 2.5; ctx.stroke();
+  ctx.fillStyle = "rgba(255,45,120,.30)"; ctx.fill();
+  ctx.strokeStyle = "rgba(255,45,120,0.98)"; ctx.lineWidth = 3; ctx.stroke();
+  ctx.beginPath(); ctx.arc(px, py, 17, 0, Math.PI*2);
+  ctx.strokeStyle = "rgba(0,229,255,.85)"; ctx.setLineDash([6,5]); ctx.stroke(); ctx.setLineDash([]);
   ctx.beginPath();
   ctx.moveTo(px-12, py); ctx.lineTo(px+12, py);
   ctx.moveTo(px, py-12); ctx.lineTo(px, py+12);
@@ -1012,20 +1377,22 @@ function drawParticles(dt){
     const broomX = s.x + 40 + wob, broomY = s.y - STONE_R - 18;
     // Polished ice lane beside the stone, so the broom never hides the moving focus
     ctx.beginPath(); ctx.ellipse(broomX, broomY + 4, 31, 10, 0, 0, Math.PI*2);
-    ctx.fillStyle = "rgba(200,245,255,.5)"; ctx.fill();
+    ctx.fillStyle = "rgba(0,229,255,.42)"; ctx.fill();
     ctx.save(); ctx.translate(broomX, broomY); ctx.rotate(0.52);
-    ctx.shadowColor = "rgba(0,0,0,.45)"; ctx.shadowBlur = 6; ctx.shadowOffsetY = 4;
-    const shaft = ctx.createLinearGradient(-3, 0, 3, 0);
-    shaft.addColorStop(0, "#6e451c"); shaft.addColorStop(.5, "#c98d4b"); shaft.addColorStop(1, "#6e451c");
-    ctx.fillStyle = shaft; ctx.fillRect(-3, -46, 6, 46);
-    ctx.shadowBlur = 0;
-    const head = ctx.createLinearGradient(0, 0, 0, 13);
-    head.addColorStop(0, "#ffe98a"); head.addColorStop(.55, "#f2c14e"); head.addColorStop(1, "#c98a04");
+    // Plasma sweeper: armored emitter head on a glowing energy shaft
+    ctx.shadowColor = "#00e5ff"; ctx.shadowBlur = 16;
+    const shaft = ctx.createLinearGradient(-4, 0, 4, 0);
+    shaft.addColorStop(0, "#111936"); shaft.addColorStop(.5, "#8ff7ff"); shaft.addColorStop(1, "#111936");
+    ctx.fillStyle = shaft; ctx.fillRect(-4, -52, 8, 52);
+    ctx.fillStyle = "#ff2d78"; ctx.beginPath(); ctx.arc(0, -50, 6, 0, Math.PI*2); ctx.fill();
+    const head = ctx.createLinearGradient(-26, 0, 26, 14);
+    head.addColorStop(0, "#111936"); head.addColorStop(.38, "#00cfff");
+    head.addColorStop(.72, "#ffffff"); head.addColorStop(1, "#ff2d78");
     ctx.fillStyle = head;
-    ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(-21, 0, 42, 12, 4); else ctx.rect(-21, 0, 42, 12); ctx.fill();
-    ctx.strokeStyle = "rgba(120,80,0,.7)"; ctx.lineWidth = 1.4; ctx.stroke();
-    ctx.strokeStyle = "rgba(140,95,10,.75)"; ctx.lineWidth = 1.6;
-    for (let i = -3; i <= 3; i++){ ctx.beginPath(); ctx.moveTo(i*5.5, 11); ctx.lineTo(i*6.5, 17); ctx.stroke(); }
+    ctx.beginPath(); ctx.moveTo(-27,-2); ctx.lineTo(27,-2); ctx.lineTo(21,13); ctx.lineTo(-21,13); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "#dffcff"; ctx.lineWidth = 1.6; ctx.stroke();
+    ctx.strokeStyle = "rgba(143,247,255,.95)"; ctx.lineWidth = 2.2;
+    for (let i = -3; i <= 3; i++){ ctx.beginPath(); ctx.moveTo(i*6, 12); ctx.lineTo(i*7.5, 21 + Math.abs(i)); ctx.stroke(); }
     ctx.restore();
   }
 }
@@ -1042,13 +1409,14 @@ function frame(now){
   const shY = shake ? (Math.random() - 0.5) * shake : 0;
   ctx.setTransform(viewScale, 0, 0, viewScale, shX * viewScale, shY * viewScale);
   drawRinkCached();
+  drawMechaOverlay();
   if (trail.length > 1){ // swept lane: wide polished band with a hot centre line
     ctx.lineCap = "round"; ctx.lineJoin = "round";
-    ctx.save(); ctx.shadowColor = "rgba(255,150,40,.55)"; ctx.shadowBlur = 13;
-    ctx.strokeStyle = "rgba(255,150,40,0.34)"; ctx.lineWidth = 17;
+    ctx.save(); ctx.shadowColor = "rgba(255,45,120,.8)"; ctx.shadowBlur = 18;
+    ctx.strokeStyle = "rgba(255,45,120,0.38)"; ctx.lineWidth = 19;
     ctx.beginPath(); trail.forEach((q,i)=> i===0 ? ctx.moveTo(q.x,q.y) : ctx.lineTo(q.x,q.y)); ctx.stroke();
     ctx.restore();
-    ctx.strokeStyle = "rgba(190,240,255,0.75)"; ctx.lineWidth = 9;
+    ctx.strokeStyle = "rgba(0,229,255,0.82)"; ctx.lineWidth = 10;
     ctx.beginPath(); trail.forEach((q,i)=> i===0 ? ctx.moveTo(q.x,q.y) : ctx.lineTo(q.x,q.y)); ctx.stroke();
     ctx.strokeStyle = "rgba(255,255,255,0.95)"; ctx.lineWidth = 3.4;
     ctx.beginPath(); trail.forEach((q,i)=> i===0 ? ctx.moveTo(q.x,q.y) : ctx.lineTo(q.x,q.y)); ctx.stroke();
@@ -1178,7 +1546,7 @@ function shotDemo(kind){
   updateHUD();
   if (kind === "end"){
     thrown = { you: 4, ai: 4 }; drag = null; phase = "endOver";
-    showBanner("You score 2! 🎉", "End 4 of 10  •  You 5 — 2 AI  •  hammer 🔨 passes to AI", 0);
+    showBanner("⚡ YOU SCORE 2!", "END 4/10  •  RX-01 5 — 2 AI TITAN  •  HAMMER → TITAN", 0);
     $("banner").style.transition = "none"; $("banner").style.opacity = "1"; $("banner").style.transform = "translateX(-50%) scale(1)";
     setHint("End 4 scored — closest stones to the button count. You 5 — 2 AI.");
     score = { you: 5, ai: 2 }; updateHUD();
