@@ -112,10 +112,30 @@
   #flash{position:absolute;inset:0;border-radius:20px;pointer-events:none;z-index:6;opacity:0;background:radial-gradient(circle at 50% 30%,rgba(255,240,190,.95),rgba(255,180,60,.45) 42%,transparent 72%)}
   .pts.pop{animation:pop .6s ease}
   @keyframes pop{40%{transform:scale(1.45);color:#ffd23e}}
+  /* Codex pass: broadcast arena — gunmetal + glacier cyan + furnace orange */
+  .arena-fx{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 50% 48%,transparent 25%,rgba(3,8,15,.14) 52%,rgba(1,5,10,.78) 100%),radial-gradient(ellipse at 8% 52%,rgba(0,181,255,.13),transparent 42%),radial-gradient(ellipse at 92% 52%,rgba(255,82,19,.16),transparent 42%)}
+  .arena-fx::before,.arena-fx::after{content:"";position:absolute;top:-12%;width:58vw;height:135vh;transform-origin:50% 0;clip-path:polygon(47% 0,53% 0,100% 100%,0 100%);background:linear-gradient(180deg,rgba(192,240,255,.30),rgba(119,211,255,.085) 45%,transparent 93%);filter:blur(28px);mix-blend-mode:screen}
+  .arena-fx::before{left:-13%;animation:searchLightL 13s ease-in-out infinite alternate}
+  .arena-fx::after{right:-13%;animation:searchLightR 17s ease-in-out infinite alternate}
+  @keyframes searchLightL{from{transform:rotate(-19deg);opacity:.45}to{transform:rotate(-37deg);opacity:.85}}
+  @keyframes searchLightR{from{transform:rotate(34deg);opacity:.8}to{transform:rotate(17deg);opacity:.4}}
+  .arena-grain{position:fixed;inset:0;z-index:1;opacity:.055;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.85' filter='url(%23n)'/%3E%3C/svg%3E");background-size:180px 180px}
+  .team-ghost{position:fixed;top:48%;transform:translateY(-50%) skewY(-7deg);pointer-events:none;user-select:none;z-index:1;opacity:.20;font-family:Impact,"Arial Black",sans-serif}
+  .team-ghost strong{display:block;font-size:clamp(180px,24vw,480px);font-style:italic;line-height:.78;letter-spacing:-.09em;color:transparent;-webkit-text-stroke:2px currentColor;-webkit-mask-image:linear-gradient(to bottom,#000 12%,rgba(0,0,0,.8) 65%,transparent);mask-image:linear-gradient(to bottom,#000 12%,rgba(0,0,0,.8) 65%,transparent)}
+  .team-ghost small,.team-ghost span{display:block;font-size:13px;letter-spacing:5px;white-space:nowrap}
+  .ghost-left{left:3%;color:#55d9ff}.ghost-right{right:5%;color:#ff8453;text-align:right}
+  @media (max-width:1050px){.team-ghost{display:none}}
+  .tacBtn,.spinBtn{min-height:56px;font-size:15.5px;padding:15px 4px}
+  #sweepBtn{min-height:66px;font-size:20px}
+  #scoreboard{border-top:3px solid #ff7138;border-bottom:3px solid #59edff}
+  .team .pts{font-size:30px}
 </style>
 </head>
 <body>
 <div id="arenaBg"></div><div id="arenaSides"></div><div id="arenaFloor"></div>
+<div class="arena-fx" aria-hidden="true"></div><div class="arena-grain" aria-hidden="true"></div>
+<div class="team-ghost ghost-left" aria-hidden="true"><small>RX SERIES / 01</small><strong>01</strong><span>FROST DIVISION</span></div>
+<div class="team-ghost ghost-right" aria-hidden="true"><small>TITAN CLASS / AI</small><strong>99</strong><span>HEAVY DIVISION</span></div>
 <header>
   <h1>MECHA <span class="ice">CURLING</span></h1>
   <div class="btns">
@@ -972,6 +992,15 @@ function drawMechaOverlay(){
   ctx.save(); ctx.beginPath(); ctx.arc(HOUSE.x, HOUSE.y, RING_R[0], 0, Math.PI*2); ctx.clip();
   ctx.fillStyle = scan; ctx.fillRect(HOUSE.x - RING_R[0], scanY - 5, RING_R[0] * 2, 10);
   ctx.restore();
+  const pulse = 1 + Math.sin(t * 3.2) * .12;
+  const core = ctx.createRadialGradient(HOUSE.x, HOUSE.y, 0, HOUSE.x, HOUSE.y, 30 * pulse);
+  core.addColorStop(0, "rgba(255,208,151,.95)"); core.addColorStop(.35, "rgba(255,113,56,.75)"); core.addColorStop(1, "rgba(255,113,56,0)");
+  ctx.fillStyle = core; ctx.beginPath(); ctx.arc(HOUSE.x, HOUSE.y, 30 * pulse, 0, Math.PI*2); ctx.fill();
+  ctx.strokeStyle = "rgba(89,237,255,.85)"; ctx.lineWidth = 3; ctx.shadowColor = "#59edff"; ctx.shadowBlur = 12;
+  for (const [cx, cy, sx, sy] of [[SIDE-14, 26, 1, 1], [W-SIDE+14, 26, -1, 1], [SIDE-14, H-26, 1, -1], [W-SIDE+14, H-26, -1, -1]]){
+    ctx.beginPath(); ctx.moveTo(cx + sx * 26, cy); ctx.lineTo(cx, cy); ctx.lineTo(cx, cy + sy * 26); ctx.stroke();
+  }
+  ctx.shadowBlur = 0;
   ctx.restore();
 }
 function drawRinkCached(){
